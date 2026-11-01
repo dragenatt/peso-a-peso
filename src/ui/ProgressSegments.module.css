@@ -1,0 +1,50 @@
+.bar {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.segment {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--seg-empty);
+}
+
+.segment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--seg-fill);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.done::after {
+  transform: scaleX(1);
+}
+
+.current::after {
+  transform: scaleX(0.5);
+}
+
+.sm .segment {
+  height: 6px;
+}
+
+.md .segment {
+  height: 8px;
+}
+
+.pen {
+  --seg-empty: var(--rule);
+  --seg-fill: var(--pen);
+}
+
+.inverse {
+  --seg-empty: rgb(255 255 255 / 0.25);
+  --seg-fill: #fff;
+}

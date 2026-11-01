@@ -1,0 +1,149 @@
+.barter {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.holding,
+.goal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 700;
+}
+
+.goal {
+  color: var(--ink-soft);
+}
+
+.goal strong {
+  color: var(--ink);
+}
+
+.chip {
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--marker);
+  font-family: var(--font-display);
+  font-weight: 600;
+  animation: chip-in var(--dur-med) var(--ease-out);
+}
+
+.traders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  list-style: none;
+}
+
+.trader {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  justify-items: start;
+  width: 100%;
+  height: 100%;
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: left;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.trader:hover:not(:disabled) {
+  border-color: var(--pen);
+}
+
+.trader:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.trader:disabled {
+  cursor: default;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--sp-1);
+  border-radius: 50%;
+  background: var(--pen-tint);
+  color: var(--pen-strong);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.line {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.line strong {
+  color: var(--ink);
+}
+
+.unknown {
+  color: var(--ink-faint);
+  font-weight: 700;
+}
+
+.done {
+  border-color: var(--ok);
+  background: var(--ok-tint);
+}
+
+.doneTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+  color: var(--ok);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.doneTag svg {
+  width: 16px;
+  height: 16px;
+}
+
+.shake {
+  animation: shake 360ms var(--ease-out);
+}
+
+.money {
+  display: grid;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes chip-in {
+  from {
+    transform: scale(0.85);
+  }
+}

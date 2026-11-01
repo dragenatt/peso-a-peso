@@ -1,0 +1,69 @@
+.list {
+  display: grid;
+  gap: var(--sp-4);
+  list-style: none;
+}
+
+@media (min-width: 1100px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Practicar usa la cuadrícula: aquí se trabaja, no se lee */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius-lg);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.practices {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 2px var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--ok-tint);
+  color: var(--ok);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.done svg {
+  width: 16px;
+  height: 16px;
+}
+
+.title {
+  font-size: var(--fs-xl);
+}
+
+.summary {
+  flex: 1;
+}
+
+.tip {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.button {
+  align-self: flex-start;
+  margin-top: var(--sp-3);
+}

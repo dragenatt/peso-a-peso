@@ -1,0 +1,219 @@
+.units {
+  display: grid;
+  gap: var(--sp-7);
+}
+
+.unit {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.unitHeader {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.unitTitle {
+  font-size: var(--fs-xl);
+}
+
+.unitSummary {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+
+.unitStatus {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.planned .unitTitle {
+  color: var(--ink-soft);
+}
+
+/* La ruta: las lecciones son una secuencia, por eso van numeradas y unidas por una línea */
+.path {
+  display: grid;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-3);
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  bottom: 4px;
+  left: 17px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--rule);
+}
+
+.step:last-child::before {
+  display: none;
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-top: var(--sp-3);
+  border: 2px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.node svg {
+  width: 18px;
+  height: 18px;
+}
+
+.completed .node {
+  border-color: var(--pen);
+  background: var(--pen);
+  color: #fff;
+}
+
+.completed::before {
+  background: var(--pen);
+}
+
+.in-progress .node {
+  border-color: var(--pen);
+  color: var(--pen-strong);
+  box-shadow: 0 0 0 4px var(--pen-tint);
+}
+
+.lessonLink {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.lessonLink:hover {
+  border-color: var(--pen);
+}
+
+.lessonText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lessonTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.nextTag {
+  padding: 2px var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--marker);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.lessonGoal {
+  color: var(--ink-soft);
+}
+
+.lessonMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin-top: var(--sp-1);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.lessonMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.lessonMeta svg {
+  width: 15px;
+  height: 15px;
+}
+
+.action {
+  display: none;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--pen);
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.action svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 600px) {
+  .action {
+    display: inline-flex;
+  }
+}
+
+.stepPlanned {
+  align-items: center;
+  padding-bottom: var(--sp-2);
+}
+
+.stepPlanned::before {
+  top: 36px;
+}
+
+.stepPlanned .node {
+  margin-top: 0;
+  border-style: dashed;
+  color: var(--ink-faint);
+}
+
+.plannedTitle {
+  color: var(--ink-soft);
+}
+
+.upcoming {
+  max-width: var(--measure);
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.upcoming strong {
+  color: var(--ink);
+}

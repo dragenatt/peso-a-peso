@@ -1,0 +1,136 @@
+.ledger {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+.summaryLabel {
+  width: 100%;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.summaryValue {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.before {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.days {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.day {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.dayName {
+  font-size: var(--fs-md);
+}
+
+.rows {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  list-style: none;
+}
+
+.rows > li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 52px;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
+}
+
+.income {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.income .amount {
+  color: var(--ok);
+}
+
+.expense {
+  position: relative;
+  cursor: pointer;
+}
+
+.expense input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.label {
+  min-width: 0;
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.toggle {
+  min-width: 84px;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-align: center;
+}
+
+.expense:hover .toggle {
+  border-color: var(--pen);
+  color: var(--pen);
+}
+
+.expense:has(input:checked) .label,
+.expense:has(input:checked) .amount {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.expense:has(input:checked) .toggle {
+  border-color: var(--pen);
+  background: var(--pen);
+  color: #fff;
+}
+
+.expense:has(input:focus-visible) {
+  outline: 3px solid var(--pen);
+  outline-offset: -3px;
+}
+
+.warning {
+  padding: 0 var(--sp-4) var(--sp-3);
+  color: var(--warn);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}

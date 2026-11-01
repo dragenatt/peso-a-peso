@@ -1,0 +1,234 @@
+.greeting {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+
+.hello {
+  font-size: var(--fs-3xl);
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  max-width: 52ch;
+  color: var(--ink-soft);
+  font-size: var(--fs-lg);
+}
+
+.grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: start;
+  }
+}
+
+/* La lección para continuar: el único bloque lleno de la pantalla */
+.continue {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border-radius: var(--radius-lg);
+  background: var(--pen);
+  color: #fff;
+}
+
+@media (min-width: 600px) {
+  .continue {
+    padding: var(--sp-6);
+  }
+}
+
+.continueTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.continueLabel {
+  color: rgb(255 255 255 / 0.82);
+  font-weight: 700;
+}
+
+.continueIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 0.14);
+}
+
+.continueIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.continueTitle {
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.02em;
+}
+
+.hook {
+  max-width: 48ch;
+  color: rgb(255 255 255 / 0.9);
+  font-size: var(--fs-lg);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  color: rgb(255 255 255 / 0.82);
+  font-size: var(--fs-sm);
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.meta svg {
+  width: 16px;
+  height: 16px;
+}
+
+.steps {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: 320px;
+}
+
+.stepsText {
+  color: rgb(255 255 255 / 0.82);
+  font-size: var(--fs-sm);
+}
+
+.continueButton {
+  justify-self: start;
+  margin-top: var(--sp-2);
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-2);
+}
+
+.inverseLink {
+  color: #fff;
+  font-weight: 700;
+}
+
+.inverseLink:focus-visible {
+  outline-color: #fff;
+}
+
+/* Avance */
+.progress {
+  display: grid;
+  gap: var(--sp-5);
+  padding: var(--sp-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.sectionTitle {
+  font-size: var(--fs-lg);
+}
+
+.progressItem {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.progressLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+  font-weight: 700;
+}
+
+.progressCount {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+/* Accesos */
+.sections {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
+@media (min-width: 720px) {
+  .sections {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.section:hover {
+  border-color: var(--pen);
+}
+
+.sectionIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--pen-tint);
+  color: var(--pen-strong);
+}
+
+.sectionIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sectionText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.sectionName {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.sectionHint {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.chevron {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-faint);
+}

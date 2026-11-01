@@ -1,0 +1,96 @@
+/*
+ * Sistema de diseño de Peso a Peso: «el cuaderno».
+ * Papel, tinta azul marino, pluma azul para las acciones, marcatextos para
+ * los conceptos clave y rojo de corrección para los errores.
+ * La cuadrícula solo aparece donde el estudiante manipula (actividades y retos).
+ */
+:root {
+  /* Papel y tinta */
+  --paper: #f8f9fc;
+  --surface: #ffffff;
+  --surface-sunken: #f1f4f9;
+  --grid-paper: #f2f5fa;
+  --grid-line: #e0e7f1;
+  --ink: #15213b;
+  --ink-soft: #56607a;
+  --ink-faint: #8a93a8; /* solo para elementos no textuales o texto grande */
+  --rule: #e2e6ee;
+  --rule-strong: #c9d0dc;
+
+  /* Pluma: acciones e interacción */
+  --pen: #2747c8;
+  --pen-strong: #1c349a;
+  --pen-tint: #e9edfb;
+  --pen-tint-strong: #d5ddf8;
+
+  /* Marcatextos: conceptos clave */
+  --marker: #ffe873;
+  --marker-soft: #fff6c4;
+
+  /* Estados: siempre con ícono y texto, nunca solo color */
+  --ok: #1f7a4d;
+  --ok-tint: #e6f4ec;
+  --error: #b83030;
+  --error-tint: #fdecec;
+  --warn: #8f5600;
+  --warn-tint: #fff3da;
+
+  /*
+   * Categorías de dinero: un color fijo por categoría en toda la app.
+   * Orden validado (daltonismo, ΔE ≥ 9 entre vecinos) con el validador de la
+   * skill dataviz: comida, transporte, gustos, imprevistos, regalo, ahorro.
+   * Tres quedan por debajo de 3:1 sobre blanco, por eso siempre llevan etiqueta.
+   */
+  --cat-comida: #eb6834;
+  --cat-transporte: #6250d6;
+  --cat-gustos: #e87ba4;
+  --cat-imprevistos: #eda100;
+  --cat-regalo: #1baf7a;
+  --cat-ahorro: #2a78d6;
+
+  /* Tipografía */
+  --font-display: 'Lexend Variable', 'Lexend', system-ui, sans-serif;
+  --font-text: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+
+  --fs-xs: 0.8125rem; /* 13 */
+  --fs-sm: 0.9375rem; /* 15 */
+  --fs-md: 1.0625rem; /* 17 */
+  --fs-lg: 1.25rem; /* 20 */
+  --fs-xl: 1.5625rem; /* 25 */
+  --fs-2xl: 2rem; /* 32 */
+  --fs-3xl: 2.625rem; /* 42 */
+
+  --lh-text: 1.55;
+  --lh-tight: 1.15;
+
+  /* Espacio (base 4) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* Forma: el radio crece con la jerarquía */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-raised: 0 1px 2px rgb(21 33 59 / 0.06), 0 8px 24px -12px rgb(21 33 59 / 0.18);
+  --shadow-dialog: 0 24px 64px -24px rgb(21 33 59 / 0.45);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+
+  /* Medidas */
+  --tap: 44px;
+  --measure: 64ch;
+  --rail-width: 232px;
+  --tabbar-height: 64px;
+  --topbar-height: 56px;
+}

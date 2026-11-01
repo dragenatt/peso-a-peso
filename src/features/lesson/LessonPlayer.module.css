@@ -1,0 +1,38 @@
+.progress {
+  display: grid;
+  gap: 6px;
+}
+
+.stepLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.lessonName {
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stepName {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.count {
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cada paso ocupa el alto disponible para que la barra de acciones quede abajo */
+.step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}

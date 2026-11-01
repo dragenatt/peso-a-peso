@@ -1,0 +1,224 @@
+.shell {
+  min-height: 100dvh;
+}
+
+.skip {
+  position: absolute;
+  top: var(--sp-2);
+  left: var(--sp-2);
+  z-index: 100;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--pen);
+  color: #fff;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.brandLink {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+/* Celular: barra superior con marca y perfil, menú abajo al alcance del pulgar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--topbar-height);
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  border-bottom: 1px solid var(--rule);
+  background: rgb(248 249 252 / 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.avatar svg {
+  width: 22px;
+  height: 22px;
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--pen-tint);
+  color: var(--pen-strong);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.main {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) calc(var(--tabbar-height) + var(--sp-7) + env(safe-area-inset-bottom));
+}
+
+.main:focus {
+  outline: none;
+}
+
+.tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tab.active {
+  color: var(--pen);
+}
+
+.tab.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 30%;
+  right: 30%;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--pen);
+}
+
+.rail {
+  display: none;
+}
+
+/* Tableta grande y computadora: menú lateral */
+@media (min-width: 900px) {
+  .shell {
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  }
+
+  .topbar,
+  .tabbar {
+    display: none;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    height: 100dvh;
+    padding: var(--sp-5) var(--sp-4);
+    border-right: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  .rail .brandLink {
+    padding: var(--sp-1) var(--sp-2);
+  }
+
+  .railList {
+    display: grid;
+    gap: var(--sp-1);
+    list-style: none;
+  }
+
+  .railItem {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: var(--tap);
+    padding: 0 var(--sp-3);
+    border-radius: var(--radius-sm);
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .railItem svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .railItem:hover {
+    background: var(--surface-sunken);
+    color: var(--ink);
+  }
+
+  .railItem.active {
+    background: var(--pen-tint);
+    color: var(--pen-strong);
+  }
+
+  .railProfile {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: auto;
+    padding: var(--sp-1) var(--sp-2);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-soft);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .railProfile:hover {
+    background: var(--surface-sunken);
+    color: var(--ink);
+  }
+
+  .railProfile .avatar {
+    width: 36px;
+    height: 36px;
+    background: var(--surface-sunken);
+  }
+
+  .main {
+    margin: 0;
+    padding: var(--sp-7) clamp(var(--sp-6), 5vw, var(--sp-8)) var(--sp-8);
+  }
+}

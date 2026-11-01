@@ -1,0 +1,53 @@
+.callout {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--tone-bg);
+  color: var(--ink);
+}
+
+.icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--tone-fg);
+}
+
+.body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  color: var(--tone-fg);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.text {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.ok {
+  --tone-bg: var(--ok-tint);
+  --tone-fg: var(--ok);
+}
+
+.error {
+  --tone-bg: var(--error-tint);
+  --tone-fg: var(--error);
+}
+
+.warn {
+  --tone-bg: var(--warn-tint);
+  --tone-fg: var(--warn);
+}
+
+.info {
+  --tone-bg: var(--pen-tint);
+  --tone-fg: var(--pen-strong);
+}

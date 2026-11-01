@@ -1,0 +1,157 @@
+/* Gráficas pequeñas en HTML: nítidas a cualquier ancho y con transiciones al cambiar */
+
+.chart {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.empty {
+  padding: var(--sp-4);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+/* Ahorro semana a semana */
+.plot {
+  position: relative;
+  height: 140px;
+  margin-top: var(--sp-5);
+}
+
+.goalLine {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--goal) * 100%);
+  left: 0;
+  z-index: 1;
+  border-top: 2px dashed var(--ink);
+}
+
+.goalLabel {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  padding: 0 var(--sp-1);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.bar {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--cat-ahorro);
+  transition: height var(--dur-med) var(--ease-out);
+}
+
+.barGoal {
+  background: var(--pen-strong);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+}
+
+/* Saldo por día */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.legendBar {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--pen);
+}
+
+.legendTick {
+  width: 14px;
+  height: 0;
+  border-top: 3px solid var(--ink);
+}
+
+.dayPlot {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
+.dayColumn {
+  display: grid;
+  gap: var(--sp-1);
+  justify-items: center;
+}
+
+.dayArea {
+  position: relative;
+  width: 100%;
+  max-width: 48px;
+  height: 120px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.dayBar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--pen);
+  transition: height var(--dur-med) var(--ease-out);
+}
+
+.dayTick {
+  position: absolute;
+  right: -4px;
+  left: -4px;
+  height: 0;
+  border-top: 3px solid var(--ink);
+  transition: bottom var(--dur-med) var(--ease-out);
+}
+
+.valueLabel {
+  position: absolute;
+  left: 50%;
+  margin-bottom: 4px;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: bottom var(--dur-med) var(--ease-out);
+}
+
+.dayName {
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+}

@@ -1,0 +1,143 @@
+.slider {
+  --thumb: 28px;
+  --track-h: 10px;
+  --track-bg: #e3e8f0;
+  --fill-stop: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--frac));
+  display: grid;
+  gap: 2px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 700;
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--fill);
+}
+
+.output {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.track {
+  position: relative;
+  padding: 6px 0 20px;
+}
+
+/* El control va encima de la marca del mínimo: la raya asoma arriba y abajo de la barra */
+.input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: var(--thumb);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input::-webkit-slider-runnable-track {
+  height: var(--track-h);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--fill) 0 var(--fill-stop), var(--track-bg) var(--fill-stop) 100%);
+}
+
+.input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track-h) - var(--thumb)) / 2);
+  border: 3px solid var(--fill);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(21 33 59 / 0.28);
+  transition: transform var(--dur-fast) var(--ease-out);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input:active::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+}
+
+.input::-moz-range-track {
+  height: var(--track-h);
+  border-radius: var(--radius-pill);
+  background: var(--track-bg);
+}
+
+.input::-moz-range-progress {
+  height: var(--track-h);
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+}
+
+.input::-moz-range-thumb {
+  width: calc(var(--thumb) - 6px);
+  height: calc(var(--thumb) - 6px);
+  border: 3px solid var(--fill);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(21 33 59 / 0.28);
+}
+
+.input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+}
+
+/* Marca del mínimo: una línea sobre la barra y su etiqueta debajo */
+.marker {
+  position: absolute;
+  top: 12px;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--at));
+  width: 2px;
+  height: 22px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.markerLabel {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}

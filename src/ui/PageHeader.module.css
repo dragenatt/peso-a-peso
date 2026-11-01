@@ -1,0 +1,22 @@
+.header {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.02em;
+}
+
+.description {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  font-size: var(--fs-lg);
+}
+
+@media (min-width: 900px) {
+  .title {
+    font-size: var(--fs-3xl);
+  }
+}
