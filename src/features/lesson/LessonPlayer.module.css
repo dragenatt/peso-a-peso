@@ -1,5 +1,7 @@
+/* minmax(0, …): sin esto la columna no baja del ancho del título completo y en celular la página se desborda */
 .progress {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 
