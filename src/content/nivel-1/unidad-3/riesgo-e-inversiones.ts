@@ -14,11 +14,11 @@ export const riesgoEInversiones: Lesson = {
       title: 'Una inversión que ganó 30 %',
       character: { name: 'Iker', age: 15 },
       body: [
-        'Iker juntó **$5,000** vendiendo pulseras que él mismo teje. No los necesita pronto: son para su primera computadora, dentro de unos años.',
-        'Su primo le dice que meta todo en una inversión que el año pasado ganó **30 %**: «En un año tendrías **$6,500**». En una cuenta de ahorro ganaría mucho menos, pero sin sorpresas.',
+        'Iker juntó **$5,000** vendiendo pulseras. Son para una computadora, dentro de unos años.',
+        'Su primo le dice que meta todo en una inversión que el año pasado ganó **30 %**: «En un año tendrías **$6,500**».',
       ],
       prediction: {
-        question: 'Si Iker pone sus $5,000 en esa inversión, ¿qué crees que pase el próximo año?',
+        question: 'Si lo hace, ¿qué crees que pase el próximo año?',
         options: [
           { id: 'otra-vez', label: 'Ganará 30 % otra vez: tendrá $6,500' },
           { id: 'nadie-sabe', label: 'Puede ganar mucho, poco o perder: nadie lo sabe' },
@@ -34,51 +34,36 @@ export const riesgoEInversiones: Lesson = {
       kind: 'idea',
       title: 'Invertir es buscar ganancias, sin garantía',
       body: [
-        '==Invertir== es poner tu dinero a trabajar para obtener una ganancia en el futuro: por ejemplo, prestárselo al gobierno o a una empresa a cambio de intereses, o comprar una parte de una empresa.',
-        'Lo que gana o pierde una inversión es su **rendimiento**, y nadie lo sabe de antemano: eso es el ==riesgo==. Por lo general, las inversiones que pueden rendir más también pueden perder más.',
+        '==Invertir== es poner tu dinero a trabajar para ganar en el futuro. Lo que gana o pierde es su **rendimiento**, y nadie lo sabe de antemano: eso es el ==riesgo==.',
+        'Lo que puede rendir más también puede perder más. Si alguien te garantiza ganancias altas, desconfía.',
       ],
-      pointsTitle: 'Antes de invertir',
-      points: [
-        {
-          title: 'Piensa cuándo lo vas a necesitar',
-          text: 'El dinero que vas a usar pronto, mejor sin riesgo: un mal año te puede dejar con menos.',
-        },
-        {
-          title: 'No lo pongas todo en un solo lugar',
-          text: 'Repartirlo entre varias opciones reduce el golpe si a una le va mal.',
-        },
-        {
-          title: 'Desconfía de las ganancias garantizadas',
-          text: 'Nadie puede prometerte rendimientos altos y seguros. Si te los prometen, puede ser un fraude.',
-        },
-      ],
+      visual: {
+        type: 'range',
+        title: 'Lo peor y lo mejor que puede pasar en un año',
+        format: 'percent',
+        rows: [
+          { label: 'Cuenta de ahorro', min: 3, max: 3 },
+          { label: 'Inversión de riesgo medio', min: -4, max: 12 },
+          { label: 'Inversión de riesgo alto', min: -20, max: 30 },
+        ],
+      },
       keyTerm: {
         term: 'El IPAB no cubre inversiones',
-        definition:
-          'Su seguro protege tus depósitos si un banco quiebra, pero no cubre los fondos de inversión. Y si una inversión baja de valor, ningún seguro te devuelve la diferencia.',
+        definition: 'Su seguro protege tus depósitos si un banco quiebra, no lo que pierda una inversión.',
       },
       sources: [sources.investing, sources.investmentMyths, sources.depositInsurance],
+      fictional: 'Los rendimientos de la gráfica son de ejemplo.',
     },
     {
       kind: 'example',
       title: 'Tres lugares para $1,000',
-      intro: 'Así podrían terminar **$1,000** después de un año bueno o de uno malo, según dónde estén:',
+      intro: 'Así terminarían **$1,000** después de un año, según dónde estén:',
       cases: [
-        {
-          text: 'En una **cuenta de ahorro** ganan **3 %** cada año, sea bueno o malo: terminan en $1,030.',
-          verdict: 'Gana poco, sin sorpresas',
-        },
-        {
-          text: 'En una inversión de **riesgo medio**, en un año bueno ganan **12 %** ($1,120); en uno malo pierden **4 %** ($960).',
-          verdict: 'Gana más, puede perder',
-        },
-        {
-          text: 'En una de **riesgo alto**, en un año bueno ganan **30 %** ($1,300); en uno malo pierden **20 %** ($800).',
-          verdict: 'Puede ganar o perder mucho',
-        },
+        { text: 'Cuenta de ahorro: **$1,030**, sea bueno o malo el año.', verdict: 'Sin sorpresas' },
+        { text: 'Riesgo medio: **$1,120** en un año bueno; **$960** en uno malo.', verdict: 'Puede perder' },
+        { text: 'Riesgo alto: **$1,300** en un año bueno; **$800** en uno malo.', verdict: 'Puede perder mucho' },
       ],
-      takeaway:
-        'Lo que puede ganar más también puede perder más: eso quiere decir más riesgo. Y nadie sabe de antemano si el próximo año será bueno o malo.',
+      takeaway: 'Lo que puede ganar más también puede perder más. Y nadie sabe si el próximo año será bueno o malo.',
       fictional: 'Las inversiones y sus rendimientos son de ejemplo, con números redondos para hacer las cuentas.',
     },
     {
@@ -107,7 +92,7 @@ export const riesgoEInversiones: Lesson = {
           },
         ],
         insight:
-          'Nadie sabe de antemano si el año será bueno o malo. Por eso, a mayor rendimiento esperado, mayor riesgo: lo que puede ganar más también puede perder más. Repartir tu dinero entre varias opciones, o ==diversificar==, hace que un mal año pese menos. Y el dinero que vas a necesitar pronto, mejor sin riesgo.',
+          'Nadie sabe de antemano si el año será bueno o malo. Por eso, a mayor rendimiento esperado, mayor riesgo. Repartir tu dinero entre varias opciones, o ==diversificar==, hace que un mal año pese menos. Y el dinero que vas a necesitar pronto, mejor sin riesgo.',
       },
       fictional: 'Las inversiones y sus rendimientos son de ejemplo. En la realidad, un año puede ser todavía mejor o peor.',
     },
@@ -128,7 +113,7 @@ export const riesgoEInversiones: Lesson = {
             },
             {
               id: 'incierto',
-              label: 'Que su resultado es más incierto: puede ganar más, pero también perder más',
+              label: 'Que su resultado es más incierto: puede ganar o perder más',
               correct: true,
               feedback: 'Correcto: entre más lejos pueden quedar el mejor y el peor resultado, más riesgo tiene.',
             },
@@ -170,37 +155,16 @@ export const riesgoEInversiones: Lesson = {
               id: 'capturas',
               label: 'Invierto si me enseña capturas de otras personas que ganaron',
               correct: false,
-              feedback:
-                'Las capturas se pueden inventar. Y en un fraude, los primeros a veces sí cobran, con el dinero de los que entran después.',
+              feedback: 'Las capturas se pueden inventar. Y en un fraude, los primeros a veces cobran con el dinero de los que entran después.',
             },
           ],
         },
         {
-          kind: 'choice',
+          kind: 'truefalse',
           id: 'inscripcion',
-          prompt: 'Tienes **$3,000** para la inscripción a la prepa, que pagarás en **3 meses**. ¿Dónde te conviene tenerlos?',
-          options: [
-            {
-              id: 'alto',
-              label: 'En una inversión de riesgo alto, para que crezcan más',
-              correct: false,
-              feedback:
-                'Si en esos meses le va mal, podrías no completar la inscripción. El dinero que vas a usar pronto, mejor sin riesgo.',
-            },
-            {
-              id: 'cuenta',
-              label: 'En una cuenta de ahorro, aunque gane poco',
-              correct: true,
-              feedback: 'Correcto: los vas a necesitar pronto y no te conviene arriesgarte a perder una parte.',
-            },
-            {
-              id: 'repartir',
-              label: 'Repartidos entre varias inversiones de riesgo',
-              correct: false,
-              feedback:
-                'Repartir reduce el riesgo, pero no lo elimina. Para un dinero que necesitas en 3 meses, lo sensato es no arriesgarlo.',
-            },
-          ],
+          prompt: 'Si vas a necesitar tu dinero en 3 meses, conviene ponerlo en una inversión de riesgo alto para que crezca más.',
+          answer: false,
+          explanation: 'Falso: en esos meses podría bajar justo cuando lo necesitas. El dinero que vas a usar pronto, mejor sin riesgo.',
         },
       ],
     },

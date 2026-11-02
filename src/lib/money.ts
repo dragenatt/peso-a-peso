@@ -46,3 +46,10 @@ export function formatPercent(value: number, maxDecimals = 2): string {
   const number = new Intl.NumberFormat('es-MX', { maximumFractionDigits: maxDecimals }).format(value)
   return `${number} %`
 }
+
+/** "+30 %" o "−20 %": para lo que gana o pierde una inversión. El cero va sin signo. */
+export function formatSignedPercent(value: number): string {
+  if (value > 0) return `+${formatPercent(value)}`
+  if (value < 0) return `−${formatPercent(-value)}`
+  return formatPercent(0)
+}

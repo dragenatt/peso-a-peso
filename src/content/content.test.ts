@@ -3,19 +3,26 @@ import { bankYear } from '../lib/bank'
 import { shortestTradePath } from '../lib/barter'
 import { checkCriteria, totalAllocated, type Allocation, type BudgetScenario } from '../lib/budget'
 import { priceAfter } from '../lib/inflation'
-import { simpleInterest } from '../lib/interest'
+import { balancesByPeriod, simpleInterest } from '../lib/interest'
 import { afterYear, portfolioAfterYear } from '../lib/investing'
-import { balance } from '../lib/ledger'
+import { balance, sumExpenses, sumIncome } from '../lib/ledger'
 import { formatMoney, formatPrice, roundCents } from '../lib/money'
-import { weeksToGoal } from '../lib/savings'
+import { accumulate, weeksToGoal } from '../lib/savings'
 import { bestOffer, buyFor, unitPrice } from '../lib/shopping'
+import { BLANK } from '../features/quiz/answers'
 import { findLesson, nivel1 } from './curriculum'
 import { sources } from './fuentes'
 import { challenges } from './practica/retos'
-import type { ActivityConfig, Challenge, Lesson, Step, StepKind } from './types'
+import type { ActivityConfig, Challenge, Lesson, Question, Step, StepKind, Visual } from './types'
 
 const lessons = nivel1.units.flatMap((unit) => unit.lessons).filter((entry): entry is Lesson => entry.kind === 'lesson')
 const STEP_ORDER: StepKind[] = ['situation', 'idea', 'example', 'activity', 'quiz']
+
+/** Palabras que lee el estudiante; las marcas de negritas y marcatextos no cuentan. */
+const words = (...texts: (string | undefined)[]) =>
+  texts.reduce((sum, text) => sum + (text ?? '').replace(/\*\*|==/g, '').split(/\s+/).filter(Boolean).length, 0)
+
+const unique = (values: string[]) => new Set(values).size === values.length
 
 /** Orden de categorías validado para daltonismo (ver tokens.css). */
 const CATEGORY_ORDER = ['comida', 'transporte', 'gustos', 'imprevistos', 'regalo', 'ahorro']
@@ -38,10 +45,19 @@ const numberAnswer = (lessonId: string, questionId: string) => {
   return question.answer
 }
 
-const correctOption = (lessonId: string, questionId: string) => {
+const questionOf = <K extends Question['kind']>(lessonId: string, questionId: string, kind: K) => {
   const question = stepOf(lessonId, 'quiz').questions.find((q) => q.id === questionId)
-  if (question?.kind !== 'choice') throw new Error(`Falta la pregunta de opción múltiple ${questionId}`)
-  return question.options.find((o) => o.correct)?.id
+  if (question?.kind !== kind) throw new Error(`Falta la pregunta ${questionId} de tipo ${kind}`)
+  return question as Extract<Question, { kind: K }>
+}
+
+const correctOption = (lessonId: string, questionId: string) =>
+  questionOf(lessonId, questionId, 'choice').options.find((o) => o.correct)?.id
+
+const visualOf = <T extends Visual['type']>(lessonId: string, type: T) => {
+  const visual = stepOf(lessonId, 'idea').visual
+  if (visual?.type !== type) throw new Error(`Falta la gráfica ${type} en «La idea» de ${lessonId}`)
+  return visual as Extract<Visual, { type: T }>
 }
 
 const textOf = (lessonId: string, kind: StepKind) => collectStrings(stepOf(lessonId, kind)).join(' ')
@@ -123,19 +139,45 @@ describe.each(lessons.map((lesson) => [lesson.title, lesson] as const))('%s', (_
     expect(lesson.summary.length).toBeLessThanOrEqual(4)
   })
 
-  it('cada pregunta tiene una sola respuesta correcta y explica todas las opciones', () => {
+  it('cada pregunta está bien armada: una sola respuesta correcta y su explicación', () => {
     const quiz = lesson.steps.find((s) => s.kind === 'quiz')!
     if (quiz.kind !== 'quiz') throw new Error('sin comprobación')
     expect(quiz.questions.length).toBeGreaterThanOrEqual(3)
+    expect(unique(quiz.questions.map((q) => q.id))).toBe(true)
     for (const question of quiz.questions) {
-      if (question.kind === 'choice') {
-        expect(question.options.length).toBeGreaterThanOrEqual(2)
-        expect(question.options.filter((o) => o.correct)).toHaveLength(1)
-        expect(new Set(question.options.map((o) => o.id)).size).toBe(question.options.length)
-        expect(question.options.every((o) => o.feedback.length > 10)).toBe(true)
-      } else {
-        expect(Number.isFinite(question.answer) && question.answer >= 0).toBe(true)
-        expect(question.explanation.length).toBeGreaterThan(5)
+      switch (question.kind) {
+        case 'choice':
+          expect(question.options.length).toBeGreaterThanOrEqual(2)
+          expect(question.options.filter((o) => o.correct)).toHaveLength(1)
+          expect(unique(question.options.map((o) => o.id))).toBe(true)
+          expect(question.options.every((o) => o.feedback.length > 10)).toBe(true)
+          break
+        case 'number':
+          expect(Number.isFinite(question.answer) && question.answer >= 0).toBe(true)
+          expect(question.explanation.length).toBeGreaterThan(5)
+          break
+        case 'truefalse':
+          expect(question.explanation.length, question.id).toBeGreaterThan(10)
+          break
+        case 'order':
+          // Con dos pasos, revolver solo los invierte: se adivina.
+          expect(question.items.length, question.id).toBeGreaterThanOrEqual(3)
+          expect(unique(question.items.map((i) => i.id)) && unique(question.items.map((i) => i.label))).toBe(true)
+          expect(question.explanation.length, question.id).toBeGreaterThan(10)
+          break
+        case 'match':
+          expect(question.pairs.length, question.id).toBeGreaterThanOrEqual(3)
+          for (const side of ['id', 'left', 'right'] as const) {
+            expect(unique(question.pairs.map((p) => p[side])), `${question.id}: ${side}`).toBe(true)
+          }
+          expect(question.explanation.length, question.id).toBeGreaterThan(10)
+          break
+        case 'fill':
+          expect(question.sentence.split(BLANK).length - 1, question.id).toBe(question.answers.length)
+          expect(unique([...question.answers, ...question.distractors]), question.id).toBe(true)
+          expect(question.distractors.length, question.id).toBeGreaterThanOrEqual(1)
+          expect(question.explanation.length, question.id).toBeGreaterThan(10)
+          break
       }
     }
   })
@@ -175,6 +217,50 @@ describe.each(lessons.map((lesson) => [lesson.title, lesson] as const))('%s', (_
   })
 })
 
+describe.each(lessons.map((lesson) => lesson.id))('Formato ligero: %s', (lessonId) => {
+  const step = <K extends StepKind>(kind: K) => stepOf(lessonId, kind)
+
+  it('cada pantalla de lectura se lee de un vistazo', () => {
+    const situation = step('situation')
+    const prediction = situation.prediction
+    expect(words(...situation.body, prediction?.question, ...(prediction?.options.map((o) => o.label) ?? [])), 'Situación').toBeLessThanOrEqual(75)
+    const idea = step('idea')
+    const points = idea.points?.flatMap((p) => [p.title, p.text]) ?? []
+    expect(words(...idea.body, idea.pointsTitle, ...points, idea.keyTerm?.term, idea.keyTerm?.definition), 'La idea').toBeLessThanOrEqual(70)
+    const example = step('example')
+    const cases = example.cases?.flatMap((c) => [c.text, c.verdict]) ?? []
+    const rows = example.rows?.flatMap((r) => [r.label, r.note]) ?? []
+    expect(words(example.intro, ...cases, ...rows, example.takeaway), 'En tu vida').toBeLessThanOrEqual(70)
+    const activity = step('activity')
+    expect(words(activity.instructions), 'Instrucciones').toBeLessThanOrEqual(35)
+    expect(words(activity.activity.insight), 'Explicación de la actividad').toBeLessThanOrEqual(60)
+  })
+
+  it('las preguntas y sus explicaciones son cortas', () => {
+    for (const question of step('quiz').questions) {
+      expect(words(question.prompt), question.id).toBeLessThanOrEqual(35)
+      const pieces =
+        question.kind === 'choice'
+          ? question.options.map((o) => o.label)
+          : question.kind === 'order'
+            ? question.items.map((i) => i.label)
+            : question.kind === 'match'
+              ? question.pairs.flatMap((p) => [p.left, p.right])
+              : question.kind === 'fill'
+                ? [...question.answers, ...question.distractors]
+                : []
+      for (const piece of pieces) expect(words(piece), `${question.id}: ${piece}`).toBeLessThanOrEqual(15)
+      const explanations = question.kind === 'choice' ? question.options.map((o) => o.feedback) : [question.explanation]
+      for (const text of explanations) expect(words(text), `${question.id}: ${text}`).toBeLessThanOrEqual(30)
+    }
+  })
+
+  it('«La idea» tiene una gráfica y «Comprueba» mezcla tipos de pregunta', () => {
+    expect(step('idea').visual).toBeDefined()
+    expect(new Set(step('quiz').questions.map((q) => q.kind)).size).toBeGreaterThanOrEqual(2)
+  })
+})
+
 describe('fuentes oficiales', () => {
   it.each(Object.entries(sources))('%s: es de un sitio oficial, con liga y fecha', (_, source) => {
     expect(source.url).toMatch(OFFICIAL_SITE)
@@ -187,6 +273,19 @@ describe('las cifras de las historias cuadran', () => {
   it('el trueque necesita exactamente tres intercambios', () => {
     const barter = activityOf('que-es-el-dinero', 'barter')
     expect(shortestTradePath(barter.start, barter.goal, barter.traders)).toHaveLength(3)
+  })
+
+  it('la cadena de trueques de «Comprueba» es la que se resuelve en la actividad', () => {
+    const barter = activityOf('que-es-el-dinero', 'barter')
+    const path = shortestTradePath(barter.start, barter.goal, barter.traders) ?? []
+    const nameOf = (id: string) => barter.traders.find((t) => t.id === id)?.name
+    expect(questionOf('que-es-el-dinero', 'cadena', 'order').items.map((item) => item.id)).toEqual(path)
+    const flow = questionOf('que-es-el-dinero', 'trueque', 'choice').visual
+    if (flow?.type !== 'flow') throw new Error('Falta la gráfica de trueque contra dinero')
+    const [trueque, dinero] = flow.rows
+    expect(trueque.steps.slice(1).map((s) => s.via)).toEqual(path.map((id) => `con ${nameOf(id)}`))
+    expect(dinero.steps.map((s) => s.label)).toEqual([formatMoney(barter.price), trueque.steps.at(-1)?.label])
+    expect(dinero.steps[1].via).toBe(`con ${nameOf(path[path.length - 1])}`)
   })
 
   it('las necesidades de Diego suman $120 de sus $300', () => {
@@ -209,6 +308,41 @@ describe('las cifras de las historias cuadran', () => {
     expect(weeksToGoal(savings.goal.amount, savings.initial)).toBe(12)
     expect(savings.initial).toBeGreaterThanOrEqual(savings.min)
     expect(savings.initial).toBeLessThanOrEqual(savings.max)
+  })
+
+  it('la gráfica de Valeria suma lo que entró, lo que salió y lo que le queda', () => {
+    const { movements } = activityOf('ingresos-y-gastos', 'ledger')
+    const bars = visualOf('ingresos-y-gastos', 'bars')
+    expect(bars.bars.map((bar) => bar.value)).toEqual([sumIncome(movements), sumExpenses(movements), balance(movements)])
+  })
+
+  it('en un mes, Paola junta más ahorrando primero que Andrés con lo que le sobra', () => {
+    const bars = visualOf('que-es-el-ahorro', 'bars')
+    expect(bars.bars.map((bar) => bar.value)).toEqual([30 * 2, accumulate(50, 4)[3]]) // $30 dos semanas; $50 cuatro semanas
+    const verdicts = stepOf('que-es-el-ahorro', 'example').cases?.map((c) => c.verdict)
+    expect(verdicts).toEqual([400 / 50, 900 / 100, 150 / 30].map((weeks) => `${weeks} semanas`))
+    expect([weeksToGoal(400, 50), weeksToGoal(900, 100), weeksToGoal(150, 30)]).toEqual([8, 9, 5])
+  })
+
+  it('el billete de la idea del presupuesto reparte $200 y respeta los mínimos', () => {
+    const bill = visualOf('tu-primer-presupuesto', 'bill')
+    const scenario = activityOf('tu-primer-presupuesto', 'budget').scenario
+    expect(bill.parts.reduce((sum, part) => sum + part.amount, 0)).toBe(bill.total)
+    expect(bill.total).toBe(scenario.total)
+    const positions = bill.parts.map((part) => CATEGORY_ORDER.indexOf(part.category))
+    expect(positions.every((p) => p >= 0) && positions.every((p, i) => i === 0 || p > positions[i - 1])).toBe(true)
+    for (const category of scenario.categories) {
+      const part = bill.parts.find((p) => p.category === category.id)
+      expect(part?.amount ?? 0, category.id).toBeGreaterThanOrEqual(category.min ?? 0)
+    }
+  })
+
+  it('las respuestas numéricas de la Unidad 1 están bien calculadas', () => {
+    expect(numberAnswer('ingresos-y-gastos', 'saldo-semana')).toBe(200 + 50 - 180)
+    expect(numberAnswer('ingresos-y-gastos', 'refresco-mes')).toBe(20 * 5 * 4)
+    expect(numberAnswer('que-es-el-ahorro', 'balon')).toBe(weeksToGoal(450, 75))
+    expect(numberAnswer('que-es-el-ahorro', 'sofia-10-semanas')).toBe(accumulate(60, 10)[9])
+    expect(numberAnswer('tu-primer-presupuesto', 'para-gustos')).toBe(250 - 100 - 60 - 50)
   })
 
   it('el presupuesto de la lección es válido', () => {
@@ -241,6 +375,24 @@ describe('las cifras de las historias cuadran', () => {
     expect(account.years.initial).toBeLessThan(3)
   })
 
+  it('la gráfica de intereses crece lo mismo cada año, como Andrés en el ejemplo', () => {
+    const bars = visualOf('introduccion-a-los-intereses', 'bars')
+    expect(bars.bars.map((bar) => bar.value)).toEqual([1000, ...balancesByPeriod(1000, 10, 2)])
+    expect(bars.reference?.value).toBe(1000) // en la alcancía no crece
+  })
+
+  it('la gráfica de la leche compara el precio de cada litro', () => {
+    const bars = visualOf('consumo-responsable', 'bars')
+    expect(bars.bars.map((bar) => bar.value)).toEqual([unitPrice(28, 1), unitPrice(50, 2)])
+    expect(bars.bars.filter((bar) => bar.highlight).map((bar) => bar.value)).toEqual([Math.min(...bars.bars.map((b) => b.value))])
+  })
+
+  it('los rangos de la idea de riesgo son el peor y el mejor año de cada opción de la actividad', () => {
+    const { options } = activityOf('riesgo-e-inversiones', 'risk')
+    const range = visualOf('riesgo-e-inversiones', 'range')
+    expect(range.rows.map((row) => [row.min, row.max])).toEqual(options.map((o) => [o.returns.malo, o.returns.bueno]))
+  })
+
   it('los ejemplos y las preguntas de intereses están bien calculados', () => {
     expect(simpleInterest(1000, 10, 2)).toBe(200) // Andrés: «Gana $200»
     expect(simpleInterest(1000, 5, 6)).toBe(300) // su hermana: «Paga $300»
@@ -259,7 +411,9 @@ describe('las cifras de las historias cuadran', () => {
       ['ago-2022', 8.7], // INEGI, agosto de 2022
     ])
     expect(basket.rates.every((r) => Number.parseFloat(r.label) === r.rate)).toBe(true)
-    expect(collectStrings(stepOf('inflacion', 'idea')).join(' ')).toContain('3.45 %')
+    // La gráfica de «La idea» usa las mismas inflaciones reales, con sus fuentes al pie.
+    expect(visualOf('inflacion', 'bars').bars.map((bar) => bar.value)).toEqual(basket.rates.map((r) => r.rate))
+    expect(stepOf('inflacion', 'idea').sources).toEqual([sources.inflationTarget, sources.inflationSep2026, sources.inflationAug2022])
   })
 
   it('el año de inflación del ejemplo y la pregunta del cine están bien calculados', () => {

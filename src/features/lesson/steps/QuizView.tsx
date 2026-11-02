@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState, type Ref } from 'react'
-import type { QuizStep } from '../../../content/types'
-import { formatMoney } from '../../../lib/money'
+import type { Question, QuizStep } from '../../../content/types'
 import { ActionBar } from '../../../ui/ActionBar'
 import { FocusFrame } from '../../../ui/FocusLayout'
-import { gradeChoice, gradeNumber, parseAmount, type Grade } from '../../quiz/grading'
+import { describeAnswer, emptyAnswer, isComplete, type Answer } from '../../quiz/answers'
+import { gradeAnswer, type Grade } from '../../quiz/grading'
 import { QuestionView } from '../../quiz/QuestionView'
 import type { QuizAnswer } from '../steps'
 import styles from './steps.module.css'
+
+/** Qué falta para poder comprobar, según el tipo de pregunta. */
+const HINTS: Record<Question['kind'], string> = {
+  choice: 'Elige una respuesta.',
+  number: 'Escribe tu respuesta.',
+  truefalse: 'Elige verdadero o falso.',
+  order: 'Toca los pasos en orden.',
+  match: 'Une cada pareja.',
+  fill: 'Toca las fichas para completar.',
+}
 
 interface QuizViewProps {
   step: QuizStep
@@ -18,33 +28,26 @@ interface QuizViewProps {
 export function QuizView({ step, headingRef, onBack, onFinish }: QuizViewProps) {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<QuizAnswer[]>([])
-  const [value, setValue] = useState('')
+  const [answer, setAnswer] = useState<Answer>(() => emptyAnswer(step.questions[0]))
   const [grade, setGrade] = useState<Grade | null>(null)
   const [error, setError] = useState<string | null>(null)
   const questionRef = useRef<HTMLElement>(null)
 
   const question = step.questions[index]
   const isLast = index === step.questions.length - 1
+  const complete = isComplete(question, answer)
 
   useEffect(() => {
     if (index > 0) questionRef.current?.focus()
   }, [index])
 
   const check = () => {
-    if (question.kind === 'choice') {
-      const result = gradeChoice(question, value)
-      const response = question.options.find((o) => o.id === value)?.label ?? ''
-      setGrade(result)
-      setAnswers((current) => [...current, { questionId: question.id, correct: result.correct, response }])
+    const result = gradeAnswer(question, answer)
+    if (!result) {
+      if (question.kind === 'number') setError('Escribe solo el número, por ejemplo 70.')
       return
     }
-    const amount = parseAmount(value)
-    if (amount === null) {
-      setError('Escribe solo el número, por ejemplo 70.')
-      return
-    }
-    const result = gradeNumber(question, amount)
-    const response = question.unit === 'pesos' ? formatMoney(amount) : `${amount} semanas`
+    const response = describeAnswer(question, answer)
     setError(null)
     setGrade(result)
     setAnswers((current) => [...current, { questionId: question.id, correct: result.correct, response }])
@@ -56,23 +59,19 @@ export function QuizView({ step, headingRef, onBack, onFinish }: QuizViewProps) 
       return
     }
     setIndex(index + 1)
-    setValue('')
+    setAnswer(emptyAnswer(step.questions[index + 1]))
     setGrade(null)
     setError(null)
   }
 
   const primary = grade
     ? { label: isLast ? 'Ver lo que aprendí' : 'Siguiente pregunta', onClick: advance }
-    : { label: 'Comprobar', onClick: check, disabled: value.trim() === '' }
+    : { label: 'Comprobar', onClick: check, disabled: !complete }
 
   return (
     <FocusFrame
       footer={
-        <ActionBar
-          onBack={index === 0 && !grade ? onBack : undefined}
-          primary={primary}
-          hint={question.kind === 'choice' ? 'Elige una respuesta.' : 'Escribe tu respuesta.'}
-        />
+        <ActionBar onBack={index === 0 && !grade ? onBack : undefined} primary={primary} hint={HINTS[question.kind]} />
       }
     >
       <div className={styles.stack}>
@@ -87,13 +86,13 @@ export function QuizView({ step, headingRef, onBack, onFinish }: QuizViewProps) 
         <QuestionView
           key={question.id}
           question={question}
-          value={value}
+          answer={answer}
           onChange={(next) => {
-            setValue(next)
+            setAnswer(next)
             setError(null)
           }}
           onSubmit={() => {
-            if (value.trim() !== '') check()
+            if (complete) check()
           }}
           grade={grade}
           error={error}

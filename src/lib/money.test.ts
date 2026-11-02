@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMoney, formatPercent, formatPrice, formatSignedMoney, roundCents } from './money'
+import { formatMoney, formatPercent, formatPrice, formatSignedMoney, formatSignedPercent, roundCents } from './money'
 
 describe('formatMoney', () => {
   it('escribe pesos enteros sin centavos', () => {
@@ -58,5 +58,17 @@ describe('formatPercent', () => {
   it('limita los decimales cuando se le pide', () => {
     expect(formatPercent(40.381, 1)).toBe('40.4 %')
     expect(formatPercent(90.909, 0)).toBe('91 %')
+  })
+})
+
+describe('formatSignedPercent', () => {
+  it('dice si gana o pierde, con el signo menos tipográfico', () => {
+    expect(formatSignedPercent(30)).toBe('+30\u00a0%')
+    expect(formatSignedPercent(-20)).toBe('−20\u00a0%')
+    expect(formatSignedPercent(3.45)).toBe('+3.45\u00a0%')
+  })
+
+  it('el cero no lleva signo', () => {
+    expect(formatSignedPercent(0)).toBe('0\u00a0%')
   })
 })

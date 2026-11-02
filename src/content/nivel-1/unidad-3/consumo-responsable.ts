@@ -14,7 +14,7 @@ export const consumoResponsable: Lesson = {
       title: 'Tres yogures por el precio de dos',
       character: { name: 'Fernanda', age: 13 },
       body: [
-        'Fernanda se lleva un yogur bebible a la escuela cada lunes. En la tienda cuesta **$15**, pero hoy hay promoción: **3×2**, te llevas tres y pagas dos.',
+        'Fernanda lleva un yogur bebible a la escuela cada lunes. Cuesta **$15**, pero hoy hay **3×2**: te llevas tres y pagas dos.',
         'Un letrero dice «¡Aprovecha!». Los yogures caducan en una semana, y en su casa nadie más los toma.',
       ],
       prediction: {
@@ -33,44 +33,42 @@ export const consumoResponsable: Lesson = {
       kind: 'idea',
       title: 'El precio que importa es el de lo que aprovechas',
       body: [
-        '==Consumir con responsabilidad== es comprar lo que necesitas, comparar antes de pagar y aprovechar lo que compras. No se trata de gastar lo menos posible, sino de que cada peso rinda.',
-        'Para comparar presentaciones de distinto tamaño, el precio de la etiqueta no basta: divide el precio entre la cantidad. Así sabes cuánto pagas por cada pieza, cada litro o cada 100 gramos. Ese es el ==precio por unidad==.',
+        '==Consumir con responsabilidad== es comprar lo que necesitas, comparar antes de pagar y aprovechar lo que compras.',
+        'Para comparar tamaños distintos, divide el precio entre la cantidad: ese es el ==precio por unidad==.',
       ],
+      visual: {
+        type: 'bars',
+        title: 'Cuánto cuesta cada litro de leche',
+        format: 'money',
+        bars: [
+          { label: 'Caja de 1 litro a $28', value: 28 },
+          { label: 'Envase de 2 litros a $50', value: 25, highlight: 'Rinde más' },
+        ],
+      },
       formula: 'Precio por unidad = Precio ÷ Cantidad',
-      pointsTitle: 'Antes de pagar, pregúntate',
-      points: [
-        { title: '¿Lo necesito o lo quiero?', text: 'Si es un deseo, puede esperar a que lo planees.' },
-        {
-          title: '¿Cuánto cuesta por unidad?',
-          text: 'Lo más grande o lo que está en promoción no siempre es lo más barato.',
-        },
-        { title: '¿Lo voy a aprovechar?', text: 'Lo que se echa a perder o no usas también lo pagaste.' },
-      ],
       keyTerm: {
         term: 'PROFECO',
         definition:
-          'La Procuraduría Federal del Consumidor defiende tus derechos cuando compras. Por ejemplo, el precio que exhibe una tienda debe ser el total a pagar, con impuestos, y te lo deben respetar en la caja. Si te cobran más, puedes reclamar.',
+          'Defiende tus derechos al comprar: el precio que exhibe una tienda es el total a pagar, y te lo deben respetar.',
       },
       sources: [sources.unitPrice, sources.displayedPrice, sources.consumerRights],
     },
     {
       kind: 'example',
       title: 'Tres formas de comprar galletas',
-      intro:
-        'En el súper venden las mismas galletas de tres formas. Para compararlas, divide el precio entre el número de galletas:',
+      intro: 'En el súper venden las mismas galletas de tres formas. Divide el precio entre el número de galletas:',
       cases: [
         { text: 'Paquete chico: **4 galletas** por **$24**.', verdict: '$6 cada una' },
         { text: 'Paquete grande: **10 galletas** por **$50**.', verdict: '$5 cada una' },
         { text: 'Paquetes chicos en **3×2**: **12 galletas** por **$48**.', verdict: '$4 cada una' },
       ],
-      takeaway:
-        'Con el 3×2 cada galleta sale más barata, pero son 12. Si se ponen duras antes de que te las comas, pagaste de más. El precio que importa es el de lo que sí aprovechas.',
+      takeaway: 'Con el 3×2 cada galleta sale más barata, pero son 12: si se ponen duras antes de comerlas, pagaste de más.',
     },
     {
       kind: 'activity',
       title: '¿Cuál conviene?',
       instructions:
-        'Fernanda hace las compras de la semana con su mamá. En cada producto, elige la opción que más rinde para lo que van a usar. Cuando termines, revisa tus respuestas.',
+        'Fernanda hace las compras de la semana con su mamá. En cada producto, elige la opción que más rinde para lo que van a usar.',
       activity: {
         type: 'compare',
         rounds: [
@@ -126,7 +124,7 @@ export const consumoResponsable: Lesson = {
           },
         ],
         insight:
-          'Para comparar presentaciones, usa el ==precio por unidad==: divide el precio entre la cantidad. A veces rinde más lo grande y a veces lo chico, así que hay que hacer la cuenta. Con una promoción, la pregunta es otra: ¿vas a aprovechar todo lo que te llevas? Por eso la PROFECO recomienda comparar precios y no dejarte llevar solo por el atractivo de una oferta o promoción.',
+          'Para comparar tamaños, usa el ==precio por unidad==: a veces rinde más lo grande y a veces lo chico. Con una promoción, la pregunta es otra: ¿vas a aprovechar todo lo que te llevas? Por eso la PROFECO recomienda comparar precios y no dejarte llevar por una oferta.',
       },
       sources: [sources.promotions],
       fictional: 'Los productos y sus precios son de ejemplo; la recomendación es de PROFECO.',
@@ -195,31 +193,11 @@ export const consumoResponsable: Lesson = {
           ],
         },
         {
-          kind: 'choice',
+          kind: 'truefalse',
           id: 'caja',
-          prompt: 'En el anaquel, unos audífonos marcan **$299**, pero en la caja te cobran **$349**. ¿Qué puedes hacer?',
-          options: [
-            {
-              id: 'pagar',
-              label: 'Pagar los $349: el precio de la caja es el que vale',
-              correct: false,
-              feedback:
-                'Vale el precio que exhibe la tienda: cobrarte más va contra la Ley Federal de Protección al Consumidor.',
-            },
-            {
-              id: 'reclamar',
-              label: 'Pedir que te respeten los $299 y, si no, reclamar ante la PROFECO',
-              correct: true,
-              feedback: 'Correcto: la tienda debe respetar el precio que exhibe. Si te cobran de más, puedes reclamar.',
-            },
-            {
-              id: 'nada',
-              label: 'Nada: cada tienda cobra lo que quiere',
-              correct: false,
-              feedback:
-                'Cada tienda decide sus precios, pero debe respetar los que exhibe. Si no lo hace, puedes reclamar ante la PROFECO.',
-            },
-          ],
+          prompt: 'Si en la caja te cobran más que el precio del anaquel, tienes que pagar el de la caja.',
+          answer: false,
+          explanation: 'Falso: la tienda debe respetar el precio que exhibe. Si te cobran más, puedes reclamar ante la PROFECO.',
         },
       ],
     },

@@ -13,11 +13,11 @@ export const queEsElAhorro: Lesson = {
       title: 'Unos audífonos de $600',
       character: { name: 'Sofía', age: 13 },
       body: [
-        'Sofía quiere unos audífonos inalámbricos que cuestan **$600**. Cada semana recibe **$200** de domingo, y con eso paga su comida en la escuela y sus salidas.',
-        'Decidió apartar **$50** cada semana para los audífonos.',
+        'Sofía quiere unos audífonos de **$600**. Cada semana recibe **$200** de domingo para su comida y sus salidas.',
+        'Decidió apartar **$50** cada semana.',
       ],
       prediction: {
-        question: '¿Cuántas semanas crees que tardará en juntar los $600?',
+        question: '¿Cuántas semanas tardará en juntar los $600?',
         options: [
           { id: '4', label: '4 semanas' },
           { id: '8', label: '8 semanas' },
@@ -31,32 +31,30 @@ export const queEsElAhorro: Lesson = {
       kind: 'idea',
       title: 'Ahorrar es guardar para después',
       body: [
-        '==Ahorrar== es apartar una parte de tu dinero hoy para usarla después. Lo que no gastas ahora puede convertirse en algo más grande mañana.',
-        'Ahorrar es más fácil con un plan, y un plan tiene tres partes:',
+        '==Ahorrar== es apartar una parte de tu dinero hoy para usarla después.',
+        'Funciona mejor si ahorras primero, en cuanto recibes tu dinero, y no con lo que sobre al final.',
       ],
-      points: [
-        { title: 'Una meta', text: 'Qué quieres y cuánto cuesta: unos audífonos de $600.' },
-        { title: 'Una cantidad fija', text: 'Cuánto apartarás cada semana, siempre la misma.' },
-        { title: 'Ahorrar primero', text: 'Aparta tu ahorro en cuanto recibas tu dinero, no con lo que sobre al final.' },
-      ],
-      ordered: true,
+      visual: {
+        type: 'bars',
+        title: 'Lo que juntaron en un mes, con $200 a la semana',
+        format: 'money',
+        bars: [
+          { label: 'Andrés ahorra lo que le sobra', value: 60 },
+          { label: 'Paola aparta $50 al recibir su dinero', value: 200, highlight: 'Ahorra primero' },
+        ],
+      },
       formula: 'Semanas para tu meta = Meta ÷ Ahorro por semana',
     },
     {
       kind: 'example',
-      title: 'Dos formas de ahorrar',
-      intro: 'Andrés y Paola reciben $200 a la semana y quieren ahorrar. Después de un mes:',
+      title: 'Cuánto falta para la meta',
+      intro: 'Divide la meta entre lo que ahorras cada semana:',
       cases: [
-        {
-          text: 'Andrés espera a ver qué le sobra al final de cada semana. Dos semanas le sobraron $30 y las otras dos, nada.',
-          verdict: 'Juntó $60',
-        },
-        {
-          text: 'Paola aparta $50 en cuanto recibe su dinero y se organiza con los $150 restantes.',
-          verdict: 'Juntó $200',
-        },
+        { text: 'Una mochila de **$400**, ahorrando **$50** por semana.', verdict: '8 semanas' },
+        { text: 'Unos tenis de **$900**, ahorrando **$100** por semana.', verdict: '9 semanas' },
+        { text: 'Un libro de **$150**, ahorrando **$30** por semana.', verdict: '5 semanas' },
       ],
-      takeaway: 'Ahorrar primero y gastar después funciona mejor que esperar a que sobre: casi nunca sobra.',
+      takeaway: 'Si apartas un poco más cada semana, llegas antes a tu meta.',
     },
     {
       kind: 'activity',
@@ -74,7 +72,7 @@ export const queEsElAhorro: Lesson = {
         step: 10,
         initial: 50,
         insight:
-          'Ahorrar más rápido tiene un límite: Sofía necesita **$100** a la semana para comer en la escuela. El mejor plan es el que llega a la meta sin dejarla sin lo necesario y que puede sostener semana tras semana.',
+          'Ahorrar más rápido tiene un límite: Sofía necesita **$100** a la semana para comer en la escuela. El mejor plan llega a la meta sin dejarla sin lo necesario, y lo puede sostener semana tras semana.',
       },
     },
     {
@@ -90,30 +88,22 @@ export const queEsElAhorro: Lesson = {
           explanation: '$450 ÷ $75 = **6 semanas**.',
         },
         {
-          kind: 'choice',
-          id: 'mejor-forma',
-          prompt: '¿Cuál es la forma más efectiva de ahorrar?',
-          options: [
-            {
-              id: 'sobra',
-              label: 'Ahorrar lo que sobre al final de la semana',
-              correct: false,
-              feedback: 'Casi nunca sobra: los gastos pequeños se comen lo que pensabas guardar. Recuerda a Andrés.',
-            },
-            {
-              id: 'primero',
-              label: 'Apartar una cantidad fija en cuanto recibes tu dinero',
-              correct: true,
-              feedback: 'Correcto: si apartas primero, tu ahorro no depende de que sobre algo.',
-            },
-            {
-              id: 'todo',
-              label: 'Ahorrar todo y no gastar nada',
-              correct: false,
-              feedback:
-                'Ahorrar no significa dejar de comer o de cubrir lo necesario. Un plan que no puedes sostener no dura.',
-            },
+          kind: 'order',
+          id: 'plan',
+          prompt: 'Ordena los pasos de un plan de ahorro.',
+          items: [
+            { id: 'meta', label: 'Elige tu meta y cuánto cuesta' },
+            { id: 'cantidad', label: 'Decide cuánto apartarás cada semana' },
+            { id: 'primero', label: 'Apártalo en cuanto recibas tu dinero' },
           ],
+          explanation: 'Primero sabes qué quieres y cuánto cuesta; luego decides cuánto apartar, y lo apartas antes de gastar.',
+        },
+        {
+          kind: 'truefalse',
+          id: 'sobra',
+          prompt: 'Lo mejor es ahorrar lo que te sobre al final de la semana.',
+          answer: false,
+          explanation: 'Falso: casi nunca sobra. Si apartas tu ahorro en cuanto recibes tu dinero, no depende de lo que quede.',
         },
         {
           kind: 'number',

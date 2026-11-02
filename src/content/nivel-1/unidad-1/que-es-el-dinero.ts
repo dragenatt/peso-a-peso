@@ -12,52 +12,46 @@ export const queEsElDinero: Lesson = {
       kind: 'situation',
       title: 'Un día sin dinero',
       body: [
-        'Imagina que mañana desaparece el dinero: no hay billetes, ni monedas, ni transferencias. Para conseguir algo tienes que cambiarlo por otra cosa.',
-        'Tu familia preparó **tortas** y tú quieres unos **audífonos**. El problema es que Lucía, quien los vende, no quiere tortas.',
+        'Imagina que mañana desaparece el dinero: para conseguir algo, tienes que cambiarlo por otra cosa.',
+        'Tu familia preparó **tortas** y tú quieres unos **audífonos**. Pero Lucía, quien los vende, no quiere tortas.',
       ],
       prediction: {
-        question: '¿Cuántos intercambios crees que necesitarás para conseguir los audífonos?',
+        question: '¿Cuántos intercambios necesitarás para conseguir los audífonos?',
         options: [
-          { id: 'uno', label: 'Uno: cambio las tortas por los audífonos' },
+          { id: 'uno', label: 'Uno: tortas por audífonos' },
           { id: 'dos', label: 'Dos' },
           { id: 'tres', label: 'Tres o más' },
         ],
         answerId: 'tres',
         reveal:
-          'Hicieron falta **tres** intercambios, y solo porque encontraste a las personas correctas. Con dinero habría bastado uno: pagar.',
+          'Hicieron falta **tres** intercambios, y solo porque encontraste a las personas correctas. Con dinero bastaba uno: pagar.',
       },
     },
     {
       kind: 'idea',
       title: 'El dinero es un acuerdo',
       body: [
-        'El ==dinero== es algo que todas las personas de un lugar aceptan para pagar y cobrar. Funciona porque confiamos en que alguien más lo aceptará después.',
-        'En México usamos el peso. Sus billetes y monedas los emite el Banco de México, y también existe en forma digital: una transferencia o un pago con tarjeta mueven pesos sin tocarlos.',
+        'El ==dinero== es algo que todos aceptan para pagar y cobrar. Funciona porque confiamos en que alguien más lo aceptará después.',
+        'En México usamos el peso: lo emite el Banco de México y existe en billetes, monedas y en forma digital.',
       ],
-      pointsTitle: 'Para qué sirve',
-      points: [
-        {
-          title: 'Medio de intercambio',
-          text: 'Sirve para pagar. Ya no necesitas encontrar a alguien que quiera justo lo que tú tienes.',
-        },
-        {
-          title: 'Unidad de medida',
-          text: 'Le pone precio a las cosas para compararlas: una torta de $40 cuesta el doble que un jugo de $20.',
-        },
-        {
-          title: 'Reserva de valor',
-          text: 'Se puede guardar. Lo que no gastas hoy lo usas después; las tortas, en cambio, se echan a perder.',
-        },
-      ],
+      visual: {
+        type: 'groups',
+        title: 'Para qué sirve el dinero',
+        groups: [
+          { label: 'Medio de intercambio', items: [{ label: 'Pagar el camión', icon: 'bus' }] },
+          { label: 'Unidad de medida', items: [{ label: 'Comparar precios', icon: 'tag' }] },
+          { label: 'Reserva de valor', items: [{ label: 'Guardar para después', icon: 'piggy' }] },
+        ],
+      },
     },
     {
       kind: 'example',
       title: 'Las tres funciones en un día normal',
-      intro: 'Mateo tiene 13 años. Sin darse cuenta, usa las tres funciones del dinero antes de llegar a su casa:',
+      intro: 'Mateo, de 13 años, usa las tres funciones del dinero antes de llegar a su casa:',
       cases: [
         { text: 'Paga **$11** del camión con monedas.', verdict: 'Medio de intercambio' },
-        { text: 'En la tiendita compara unas papas de **$22** con fruta picada de **$18**.', verdict: 'Unidad de medida' },
-        { text: 'Guarda **$30** en su alcancía para el cumpleaños de su hermana.', verdict: 'Reserva de valor' },
+        { text: 'Compara unas papas de **$22** con fruta de **$18**.', verdict: 'Unidad de medida' },
+        { text: 'Guarda **$30** para el cumpleaños de su hermana.', verdict: 'Reserva de valor' },
       ],
       takeaway: 'Las tres funciones aparecen todos los días, aunque no las notes.',
     },
@@ -65,7 +59,7 @@ export const queEsElDinero: Lesson = {
       kind: 'activity',
       title: 'Consigue los audífonos',
       instructions:
-        'Tienes tortas. Toca a una persona para proponerle un cambio: solo acepta si le das lo que busca. Si no, te dirá qué quiere.',
+        'Tienes tortas. Toca a una persona para proponerle un cambio: solo acepta si le das lo que busca. Si no, te dice qué quiere.',
       activity: {
         type: 'barter',
         start: 'tortas',
@@ -87,7 +81,7 @@ export const queEsElDinero: Lesson = {
         ],
         price: 300,
         insight:
-          'El trueque exige una ==doble coincidencia==: que la otra persona tenga lo que quieres y que además quiera lo que tienes. El dinero rompe esa cadena. Lucía acepta tus pesos aunque no quiera tortas, porque sabe que con ellos podrá comprar su balón.',
+          'El trueque exige una ==doble coincidencia==: que la otra persona tenga lo que quieres y quiera lo que tienes. Con dinero basta pagar: Lucía acepta tus pesos porque con ellos puede comprar su balón.',
       },
     },
     {
@@ -95,101 +89,81 @@ export const queEsElDinero: Lesson = {
       title: 'Comprueba lo que aprendiste',
       questions: [
         {
-          kind: 'choice',
-          id: 'alcancia',
-          prompt:
-            'Ana guarda **$50** cada semana en su alcancía para comprar un regalo en diciembre. ¿Qué función del dinero está usando?',
-          options: [
-            {
-              id: 'intercambio',
-              label: 'Medio de intercambio',
-              correct: false,
-              feedback: 'Todavía no paga nada. Esa función aparecerá en diciembre, cuando compre el regalo.',
-            },
-            {
-              id: 'medida',
-              label: 'Unidad de medida',
-              correct: false,
-              feedback: 'No está comparando precios: está guardando dinero para después.',
-            },
-            {
-              id: 'reserva',
-              label: 'Reserva de valor',
-              correct: true,
-              feedback: 'Exacto: el dinero conserva su valor mientras lo guarda, y lo podrá usar después.',
-            },
+          kind: 'match',
+          id: 'funciones',
+          prompt: 'Une cada situación con la función del dinero que usa.',
+          pairs: [
+            { id: 'intercambio', left: 'Pagas el camión', right: 'Medio de intercambio' },
+            { id: 'medida', left: 'Comparas dos precios', right: 'Unidad de medida' },
+            { id: 'reserva', left: 'Guardas para diciembre', right: 'Reserva de valor' },
           ],
+          explanation:
+            'Pagar es usarlo como medio de intercambio; comparar precios, como unidad de medida; y guardar, como reserva de valor.',
+        },
+        {
+          kind: 'order',
+          id: 'cadena',
+          prompt: 'Ordena los cambios que te llevaron de las tortas a los audífonos.',
+          items: [
+            { id: 'sara', label: 'Tortas por libros, con Sara' },
+            { id: 'tono', label: 'Libros por un balón, con Toño' },
+            { id: 'lucia', label: 'Balón por audífonos, con Lucía' },
+          ],
+          explanation: 'Cada quien quería algo distinto, por eso hicieron falta tres cambios. Con dinero bastaba uno.',
         },
         {
           kind: 'choice',
           id: 'trueque',
-          prompt: '¿Cuál es el principal problema del trueque?',
+          prompt: 'Mira la gráfica. ¿Por qué con dinero basta un paso?',
+          visual: {
+            type: 'flow',
+            title: 'De tortas a audífonos',
+            rows: [
+              {
+                label: 'Con trueque',
+                steps: [
+                  { label: 'Tortas', icon: 'sandwich' },
+                  { label: 'Libros', icon: 'book', via: 'con Sara' },
+                  { label: 'Balón', icon: 'ball', via: 'con Toño' },
+                  { label: 'Audífonos', icon: 'headphones', via: 'con Lucía' },
+                ],
+              },
+              {
+                label: 'Con dinero',
+                steps: [
+                  { label: '$300', icon: 'banknote' },
+                  { label: 'Audífonos', icon: 'headphones', via: 'con Lucía' },
+                ],
+              },
+            ],
+          },
           options: [
             {
-              id: 'valor',
-              label: 'Las cosas no tienen valor',
+              id: 'barato',
+              label: 'Porque con dinero todo es más barato',
               correct: false,
-              feedback: 'Las cosas sí tienen valor. Lo difícil es encontrar con quién cambiarlas.',
+              feedback: 'Los audífonos valen lo mismo. Lo que cambia es que ya no buscas a alguien que quiera tus tortas.',
             },
             {
               id: 'coincidencia',
-              label: 'Hay que encontrar a alguien que tenga lo que quieres y que además quiera lo que tienes',
+              label: 'Porque Lucía acepta pesos aunque no quiera tortas',
               correct: true,
-              feedback: 'Correcto: es la doble coincidencia. Por eso necesitaste tres cambios para conseguir los audífonos.',
+              feedback: 'Exacto: el dinero rompe la doble coincidencia. Todos lo aceptan porque con él compran lo que quieren.',
             },
             {
               id: 'prohibido',
-              label: 'Está prohibido',
+              label: 'Porque el trueque está prohibido',
               correct: false,
-              feedback: 'No está prohibido; hay quien lo sigue haciendo. Simplemente es poco práctico.',
+              feedback: 'No está prohibido; hay quien lo hace. Es poco práctico porque exige encontrar justo a la persona correcta.',
             },
           ],
         },
         {
-          kind: 'choice',
+          kind: 'truefalse',
           id: 'digital',
-          prompt: 'Le pagas a un amigo con una transferencia desde la app de un banco. ¿Eso es dinero?',
-          options: [
-            {
-              id: 'no',
-              label: 'No, el dinero solo son billetes y monedas',
-              correct: false,
-              feedback:
-                'El dinero también puede ser digital: la transferencia mueve pesos de una cuenta a otra y sirve para pagar igual que el efectivo.',
-            },
-            {
-              id: 'si',
-              label: 'Sí, es dinero digital y sirve para pagar igual que el efectivo',
-              correct: true,
-              feedback: 'Así es. Cambia la forma, no la función: sigues pagando con pesos.',
-            },
-          ],
-        },
-        {
-          kind: 'choice',
-          id: 'papeleria',
-          prompt:
-            'En la papelería, un cuaderno cuesta **$45** y otro **$60**. Gracias a los precios sabes cuál es más barato. ¿Qué función cumple el dinero aquí?',
-          options: [
-            {
-              id: 'reserva',
-              label: 'Reserva de valor',
-              correct: false,
-              feedback: 'No estás guardando dinero: estás comparando precios.',
-            },
-            {
-              id: 'medida',
-              label: 'Unidad de medida',
-              correct: true,
-              feedback: 'Sí: los precios en pesos te permiten comparar el valor de cosas distintas.',
-            },
-            {
-              id: 'intercambio',
-              label: 'Medio de intercambio',
-              correct: false,
-              feedback: 'Eso pasará cuando pagues. Aquí todavía estás comparando.',
-            },
-          ],
+          prompt: 'Una transferencia desde la app de un banco también es dinero.',
+          answer: true,
+          explanation: 'Verdadero: es dinero digital. Cambia la forma, no la función: con ella también pagas con pesos.',
         },
       ],
     },

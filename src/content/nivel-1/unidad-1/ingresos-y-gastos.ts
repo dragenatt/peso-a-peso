@@ -13,14 +13,14 @@ export const ingresosYGastos: Lesson = {
       title: '¿A dónde se fue mi dinero?',
       character: { name: 'Valeria', age: 13 },
       body: [
-        'Cada lunes, Valeria recibe **$250** de domingo. Esta semana, además, ganó **$80** por cuidar a su primo.',
-        'Aun así, el viernes revisó su monedero y solo le quedaban **$15**. Está segura de que no compró nada caro.',
+        'Cada lunes, Valeria recibe **$250** de domingo. Esta semana también ganó **$80** por cuidar a su primo.',
+        'Aun así, el viernes solo le quedaban **$15**, y está segura de que no compró nada caro.',
       ],
       prediction: {
         question: '¿Qué crees que pasó con su dinero?',
         options: [
           { id: 'perdio', label: 'Se le perdió' },
-          { id: 'hormiga', label: 'Hizo muchos gastos pequeños que se fueron sumando' },
+          { id: 'hormiga', label: 'Hizo muchos gastos pequeños' },
           { id: 'grande', label: 'Hizo una compra grande y no se acuerda' },
         ],
         answerId: 'hormiga',
@@ -31,21 +31,29 @@ export const ingresosYGastos: Lesson = {
       kind: 'idea',
       title: 'Lo que entra y lo que sale',
       body: [
-        'Un ==ingreso== es el dinero que recibes: tu domingo, lo que ganas por ayudar en un negocio familiar o un regalo de cumpleaños.',
-        'Un ==gasto== es el dinero que sale: comida, transporte, recargas, salidas.',
-        'La diferencia entre lo que entra y lo que sale es tu ==saldo==. Si gastas más de lo que recibes, el saldo queda negativo: te falta dinero y tendrías que pedir prestado.',
+        'Un ==ingreso== es dinero que entra, como tu domingo. Un ==gasto== es dinero que sale: comida, transporte, recargas.',
+        'Lo que te queda es tu ==saldo==. Si gastas más de lo que recibes, queda negativo: te falta dinero.',
       ],
+      visual: {
+        type: 'bars',
+        title: 'La semana de Valeria',
+        format: 'money',
+        bars: [
+          { label: 'Entró', value: 330 },
+          { label: 'Salió', value: 315 },
+          { label: 'Le queda', value: 15, highlight: 'Su saldo' },
+        ],
+      },
       formula: 'Saldo = Ingresos − Gastos',
       keyTerm: {
         term: 'Gastos hormiga',
-        definition:
-          'Gastos pequeños y frecuentes que casi no notas, pero que al sumarse se llevan buena parte de tu dinero.',
+        definition: 'Gastos pequeños y frecuentes que casi no notas, pero que juntos se llevan buena parte de tu dinero.',
       },
     },
     {
       kind: 'example',
       title: 'Las cuentas de Valeria',
-      intro: 'Si Valeria anota todo lo que entró y salió en la semana, la cuenta queda así:',
+      intro: 'Si Valeria anota cada movimiento, ve a dónde se fueron sus **$315**:',
       rows: [
         { label: 'Domingo', amount: 250, kind: 'income' },
         { label: 'Cuidar a su primo', amount: 80, kind: 'income' },
@@ -54,8 +62,7 @@ export const ingresosYGastos: Lesson = {
         { label: 'Antojos y compras pequeñas', amount: 125, kind: 'expense', note: 'Refresco, papas, stickers y frappé' },
         { label: 'Saldo del viernes', amount: 15, kind: 'total' },
       ],
-      takeaway:
-        'Entraron $330 y salieron $315. Anotar tus movimientos es la forma más sencilla de ver a dónde se va tu dinero.',
+      takeaway: 'Anotar tus movimientos es la forma más sencilla de ver a dónde se va tu dinero.',
     },
     {
       kind: 'activity',
@@ -87,7 +94,7 @@ export const ingresosYGastos: Lesson = {
           { id: 'frappe', day: 'Viernes', label: 'Frappé con sus amigas', amount: 50, kind: 'expense', ant: true },
         ],
         insight:
-          'Los ==gastos hormiga== de Valeria (refresco, papas y dulces, stickers y frappé) sumaron **$125**: la mitad de su domingo. Ninguno parecía importante, pero juntos pesan más del doble que su recarga y casi tanto como su comida de la semana.',
+          'Los ==gastos hormiga== de Valeria (refresco, papas y dulces, stickers y frappé) sumaron **$125**: la mitad de su domingo. Ninguno parecía importante, pero juntos pesan más del doble que su recarga.',
       },
     },
     {
@@ -104,29 +111,20 @@ export const ingresosYGastos: Lesson = {
           explanation: 'Ingresos: $200 + $50 = $250. Saldo: $250 − $180 = **$70**.',
         },
         {
-          kind: 'choice',
-          id: 'cual-ingreso',
-          prompt: '¿Cuál de estos movimientos es un ingreso?',
-          options: [
-            {
-              id: 'recarga',
-              label: 'Lo que pagas por tu recarga',
-              correct: false,
-              feedback: 'Es dinero que sale: un gasto.',
-            },
-            {
-              id: 'tienda',
-              label: 'Lo que te pagan por ayudar en la tienda de tu familia',
-              correct: true,
-              feedback: 'Correcto: es dinero que entra a tu bolsillo.',
-            },
-            {
-              id: 'prestamo',
-              label: 'El dinero que le prestas a un amigo',
-              correct: false,
-              feedback: 'Prestar es dinero que sale. Vuelve a entrar cuando te lo devuelven.',
-            },
-          ],
+          kind: 'fill',
+          id: 'formula',
+          prompt: 'Completa la fórmula del saldo.',
+          sentence: 'Saldo = ___ − ___',
+          answers: ['Ingresos', 'Gastos'],
+          distractors: ['Ahorro', 'Precios'],
+          explanation: 'El saldo es lo que te queda: lo que entra menos lo que sale.',
+        },
+        {
+          kind: 'truefalse',
+          id: 'prestamo',
+          prompt: 'El dinero que le prestas a un amigo es un ingreso.',
+          answer: false,
+          explanation: 'Falso: es dinero que sale de tu bolsillo. Vuelve a entrar cuando te lo devuelven.',
         },
         {
           kind: 'number',

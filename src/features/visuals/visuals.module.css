@@ -1,0 +1,301 @@
+/* Gráficas de «La idea»: el mismo marco que las de las actividades */
+.figure {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.caption {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pen-tint);
+  color: var(--pen);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Grupos: en fila si caben, apilados en teléfono */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-3);
+  list-style: none;
+}
+
+.group {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+.groupLabel {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.groupItems {
+  display: grid;
+  gap: var(--sp-2);
+  list-style: none;
+}
+
+.groupItem {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+/* Flujo: cada paso baja de renglón junto con su flecha */
+.flowRows {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.flowRow {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.rowLabel {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sp-3) 0;
+  list-style: none;
+}
+
+.flowStep {
+  display: flex;
+  align-items: flex-start;
+}
+
+.arrow {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  width: 56px;
+  padding-top: 12px;
+  color: var(--ink-soft);
+}
+
+.arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.via {
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.node {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+  width: 72px;
+  text-align: center;
+}
+
+.nodeLabel {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Barras: el nombre y la cifra arriba, la barra abajo; así caben en teléfono */
+.bars {
+  display: grid;
+  gap: var(--sp-3);
+  list-style: none;
+}
+
+.barRow {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.barHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.barLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-sm);
+}
+
+.barValue {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.highlight {
+  padding: 0 var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--pen-tint);
+  color: var(--pen-strong);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.barTrack {
+  position: relative;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--surface-sunken);
+}
+
+/* Punta redondeada, base recta: la barra crece desde la izquierda */
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--pen);
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.barMuted {
+  background: var(--ink-faint);
+}
+
+.barReference {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px dashed var(--ink);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+}
+
+.legendDash {
+  height: 14px;
+  border-left: 2px dashed var(--ink);
+}
+
+/* Billete repartido: los colores de categoría, siempre con su nombre al lado */
+.bill {
+  display: flex;
+  gap: 2px;
+  height: 44px;
+  padding: 4px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.billSegment {
+  flex-basis: 0;
+  min-width: 0;
+  border-radius: 6px;
+}
+
+.billLegend {
+  display: grid;
+  gap: var(--sp-1);
+  list-style: none;
+}
+
+.billLegend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.billLabel {
+  flex: 1;
+}
+
+/* Rangos: un tramo del peor al mejor caso, con la raya del cero */
+.ranges {
+  display: grid;
+  gap: var(--sp-4);
+  list-style: none;
+}
+
+.rangeRow {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.rangeTrack {
+  position: relative;
+  height: 16px;
+  margin: 0 6px;
+}
+
+.rangeZero {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 1.5px solid var(--ink);
+}
+
+.rangeSpan {
+  position: absolute;
+  top: 5px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ink-faint);
+}
+
+.rangeDot {
+  position: absolute;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--ink-soft);
+}
+
+.legendZero {
+  height: 14px;
+  border-left: 1.5px solid var(--ink);
+}

@@ -11,7 +11,7 @@ Aplicación educativa de finanzas personales para estudiantes mexicanos, empezan
 ## 1. Principios de diseño
 
 1. **Cada elemento justifica su lugar.** Si una tarjeta, cifra o gráfica no ayuda a entender o a decidir, no va.
-2. **Poca información, bien explicada.** Una idea por pantalla. Párrafos de dos o tres líneas.
+2. **Poca información, bien explicada.** Una idea por pantalla, con su gráfica. Párrafos de dos o tres líneas, con topes de palabras que vigila la prueba de contenido.
 3. **Primero la situación, después la definición** («Aprende con situaciones reales»).
 4. **Se aprende haciendo.** Cada lección tiene una actividad que reacciona a lo que el estudiante decide.
 5. **Retroalimentación que explica**, no solo calificación: por qué está bien o mal cada respuesta.
@@ -26,10 +26,10 @@ Cada lección es una secuencia corta (6 a 9 minutos) de pantallas. Integra la me
 | # | Pantalla | Qué hace | Paso de la metodología |
 |---|---|---|---|
 | 1 | **Situación** | Un caso cotidiano que plantea un problema y una pregunta: «¿qué crees que pasará?». El estudiante elige una predicción. | Situación real + introducción |
-| 2 | **La idea** | El concepto en palabras sencillas, con sus partes clave. | Introducción |
+| 2 | **La idea** | El concepto en palabras sencillas y una gráfica que lo explica de un vistazo (barras, billete, flujo, rangos o grupos). | Introducción |
 | 3 | **En tu vida** | Un ejemplo resuelto con números y situaciones conocidas. | Ejemplo cotidiano |
 | 4 | **Pruébalo** | Actividad interactiva: mover valores, clasificar, decidir. Al terminar aparece **¿Qué pasó?**: la explicación de *su* resultado y la comparación con su predicción. | Interacción + explicación del resultado |
-| 5 | **Comprueba** | 3 o 4 preguntas. Cada respuesta recibe una explicación inmediata, acierte o no. | Ejercicio + retroalimentación |
+| 5 | **Comprueba** | 3 o 4 preguntas de al menos dos tipos: opción múltiple (a veces con una gráfica que leer), número, verdadero o falso, ordenar, unir parejas y completar. Todo se hace tocando. Cada respuesta recibe una explicación inmediata, acierte o no. | Ejercicio + retroalimentación |
 | 6 | **Lo que aprendiste** | Resumen en tres ideas, repaso de errores con su explicación y el siguiente paso. | Retroalimentación |
 
 Por qué en este orden:
@@ -161,7 +161,8 @@ src/
 ├── features/
 │   ├── lesson/           Reproductor de lecciones y un componente por tipo de paso
 │   ├── quiz/             Preguntas y su evaluación
-│   ├── activities/       Actividades interactivas reutilizables (trueque, clasificar, semana, meta, presupuesto)
+│   ├── activities/       Actividades interactivas reutilizables (trueque, clasificar, semana, meta, presupuesto, banco, intereses, inflación, ¿cuál conviene?, riesgo)
+│   ├── visuals/          Gráficas de «La idea»: barras, billete, flujo, rangos y grupos
 │   └── progress/         Estado del progreso, selectores y almacenamiento
 ├── lib/                  Lógica pura sin React: dinero, presupuesto, ahorro, saldo
 ├── ui/                   Componentes base: botón, barra de progreso, deslizador, diálogo…
@@ -175,7 +176,7 @@ Las lecciones son datos, no pantallas programadas una por una. Una lección es u
 ```ts
 type Step =
   | { kind: 'situation'; title; body; character?; prediction? }
-  | { kind: 'idea'; title; body; points?; formula?; keyTerm? }
+  | { kind: 'idea'; title; body; visual?; points?; formula?; keyTerm? }
   | { kind: 'example'; title; intro; rows? | items?; takeaway }
   | { kind: 'activity'; title; instructions; activity: ActivityConfig }
   | { kind: 'quiz'; title; questions: Question[] }
@@ -183,7 +184,8 @@ type Step =
 
 - `ActivityConfig` dice qué actividad usar y con qué datos (`barter`, `sort`, `ledger`, `savings-goal`, `budget`, `bank`, `interest`, `inflation`, `compare`, `risk`). Agregar una lección nueva con una actividad existente no requiere código de interfaz.
 - Los pasos con cifras llevan `sources` (fuentes oficiales con liga y fecha) o `fictional` (aviso de cifra de ejemplo); se muestran al pie de la pantalla.
-- `Question` admite opción múltiple, respuesta numérica y clasificación; cada opción trae su propia explicación.
+- `Question` admite opción múltiple (con gráfica opcional), respuesta numérica, verdadero o falso, ordenar pasos, unir parejas y completar con fichas; cada opción o pregunta trae su explicación. Ordenar y unir parejas se muestran revueltos con un orden fijo por pregunta, nunca el correcto.
+- Formato ligero (desde el 2 de noviembre de 2026; diseño en `docs/superpowers/specs/`): la prueba de contenido limita las palabras de cada pantalla (75 en la situación; 70 en la idea y en el ejemplo; 35 en las instrucciones y 60 en la explicación de la actividad; 35 por pregunta, 15 por opción y 30 por explicación), exige una gráfica en «La idea» y dos tipos de pregunta o más en «Comprueba».
 - La pantalla de cierre se genera con el resumen de la lección y las respuestas del estudiante.
 - Una prueba automática revisa que cada lección tenga sus pasos, que cada pregunta tenga una sola respuesta correcta y explicaciones, y que cada reto tenga criterios alcanzables.
 

@@ -117,6 +117,8 @@ export interface IdeaStep extends DataNotes {
   kind: 'idea'
   title: string
   body: string[]
+  /** Gráfica o diagrama que explica la idea de un vistazo; va después del texto. */
+  visual?: Visual
   /** Nombre del grupo de puntos, por ejemplo «Las tres funciones del dinero». */
   pointsTitle?: string
   points?: { title: string; text: string }[]
@@ -304,13 +306,132 @@ export interface QuizStep {
   questions: Question[]
 }
 
-export type Question = ChoiceQuestion | NumberQuestion
+export type Question =
+  | ChoiceQuestion
+  | NumberQuestion
+  | TrueFalseQuestion
+  | OrderQuestion
+  | MatchQuestion
+  | FillQuestion
 
 export interface ChoiceQuestion {
   kind: 'choice'
   id: string
   prompt: string
   options: { id: string; label: string; correct: boolean; feedback: string }[]
+  /** «Lee la gráfica»: se muestra arriba de las opciones. */
+  visual?: Visual
+}
+
+/** Una afirmación: ¿verdadera o falsa? */
+export interface TrueFalseQuestion {
+  kind: 'truefalse'
+  id: string
+  prompt: string
+  answer: boolean
+  explanation: string
+}
+
+/** Pasos para tocar en orden: se escriben en el orden correcto y se muestran revueltos. */
+export interface OrderQuestion {
+  kind: 'order'
+  id: string
+  prompt: string
+  items: { id: string; label: string }[]
+  explanation: string
+}
+
+/** Parejas para unir: la columna de la derecha se muestra revuelta. */
+export interface MatchQuestion {
+  kind: 'match'
+  id: string
+  prompt: string
+  pairs: { id: string; left: string; right: string }[]
+  explanation: string
+}
+
+/** Una frase con huecos (___) que se completa con fichas. */
+export interface FillQuestion {
+  kind: 'fill'
+  id: string
+  prompt: string
+  /** La frase, con `___` en cada hueco. */
+  sentence: string
+  /** La ficha de cada hueco, en orden. */
+  answers: string[]
+  /** Fichas que no van en ningún hueco. */
+  distractors: string[]
+  explanation: string
+}
+
+/** Íconos de las gráficas: una lista cerrada, como los de las lecciones. */
+export type VisualIcon =
+  | 'bus'
+  | 'tag'
+  | 'piggy'
+  | 'sandwich'
+  | 'book'
+  | 'ball'
+  | 'headphones'
+  | 'banknote'
+  | 'notebook'
+  | 'copy'
+  | 'gamepad'
+  | 'icecream'
+  | 'soda'
+  | 'users'
+  | 'landmark'
+  | 'store'
+
+export type Visual = GroupsVisual | FlowVisual | BarsVisual | BillVisual | RangeVisual
+
+/** Categorías de dinero con color fijo en tokens.css, en su orden validado. */
+export type CategoryId = 'comida' | 'transporte' | 'gustos' | 'imprevistos' | 'regalo' | 'ahorro'
+
+/** Barras horizontales con su cifra. Si una se resalta, las demás van en gris. */
+export interface BarsVisual {
+  type: 'bars'
+  title: string
+  format: 'money' | 'price' | 'percent' | 'weeks'
+  /** `highlight` es el texto que acompaña a la barra resaltada: «Le queda», «Rinde más». */
+  bars: { label: string; value: number; highlight?: string }[]
+  /** Raya punteada para comparar: la meta, lo que había en la alcancía. */
+  reference?: { value: number; label: string }
+}
+
+/** El billete repartido por categoría, como en el simulador de presupuesto. */
+export interface BillVisual {
+  type: 'bill'
+  title: string
+  total: number
+  parts: { category: CategoryId; label: string; amount: number }[]
+}
+
+/** Del peor al mejor caso de cada opción, con la raya del cero. */
+export interface RangeVisual {
+  type: 'range'
+  title: string
+  format: 'money' | 'percent'
+  rows: { label: string; min: number; max: number }[]
+}
+
+/** Grupos de ejemplos con ícono: las funciones del dinero, necesidades y deseos. */
+export interface GroupsVisual {
+  type: 'groups'
+  /** Qué muestran los grupos; también es su descripción para lectores de pantalla. */
+  title: string
+  groups: { label: string; items: { label: string; icon: VisualIcon }[] }[]
+}
+
+/** Una o más filas de pasos con flechas: de tortas a audífonos, del ahorrador al préstamo. */
+export interface FlowVisual {
+  type: 'flow'
+  title: string
+  rows: {
+    label?: string
+    /** `via` es el texto de la flecha que llega a ese paso, por ejemplo «con Sara». */
+    steps: { label: string; icon: VisualIcon; via?: string }[]
+  }[]
 }
 
 export interface NumberQuestion {

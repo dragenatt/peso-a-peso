@@ -25,8 +25,8 @@ export const tuPrimerPresupuesto: Lesson = {
       kind: 'situation',
       title: 'Tienes $200 para la semana',
       body: [
-        'Es lunes y recibes **$200** de domingo. Con eso tienes que comer en la escuela y pagar el camión de regreso a tu casa.',
-        'El viernes tus amigos van al cine, y llevas semanas pensando en unos audífonos de **$600**.',
+        'Es lunes y recibes **$200** de domingo. Con eso comes en la escuela y pagas el camión de regreso.',
+        'El viernes tus amigos van al cine, y quieres unos audífonos de **$600**.',
       ],
       prediction: {
         question: '¿Te alcanza para todo?',
@@ -43,20 +43,28 @@ export const tuPrimerPresupuesto: Lesson = {
     {
       kind: 'idea',
       title: 'Un presupuesto es un plan para tu dinero',
-      body: [
-        'Un ==presupuesto== es decidir, antes de gastar, a qué destinarás cada peso. Así tu dinero alcanza para lo importante y no se va en lo primero que se te antoja.',
-      ],
+      body: ['Un ==presupuesto== es decidir, antes de gastar, a qué destinarás cada peso.'],
+      visual: {
+        type: 'bill',
+        title: 'Un plan para $200',
+        total: 200,
+        parts: [
+          { category: 'comida', label: 'Comida', amount: 75 },
+          { category: 'transporte', label: 'Camión', amount: 50 },
+          { category: 'gustos', label: 'Gustos', amount: 35 },
+          { category: 'ahorro', label: 'Ahorro', amount: 40 },
+        ],
+      },
       pointsTitle: 'Se arma en tres pasos',
       points: [
-        { title: 'Calcula tus ingresos', text: '¿Cuánto dinero recibirás? Por ejemplo, $200 a la semana.' },
-        { title: 'Cubre tus necesidades', text: 'Aparta primero lo indispensable: comida y transporte.' },
-        { title: 'Reparte lo demás', text: 'Decide cuánto va a tu ahorro y cuánto a tus gustos.' },
+        { title: 'Calcula tus ingresos', text: 'Por ejemplo, $200 a la semana.' },
+        { title: 'Cubre tus necesidades', text: 'Aparta primero comida y transporte.' },
+        { title: 'Reparte lo demás', text: 'Entre ahorro y gustos.' },
       ],
       ordered: true,
       keyTerm: {
         term: 'Costo de oportunidad',
-        definition:
-          'Lo que dejas de hacer cuando eliges otra cosa. Si gastas $70 en el cine, son $70 que no ahorras para tus audífonos.',
+        definition: 'Lo que dejas de hacer cuando eliges otra cosa: $70 en el cine son $70 que no ahorras.',
       },
     },
     {
@@ -72,7 +80,7 @@ export const tuPrimerPresupuesto: Lesson = {
         { label: 'Dinero sin destino', amount: 0, kind: 'total' },
       ],
       takeaway:
-        'Cada peso tiene un destino. Si algo cambia a media semana, Paola mueve dinero de una categoría a otra: el presupuesto se puede ajustar, pero no estirar.',
+        'Cada peso tiene un destino. Si algo cambia, Paola mueve dinero entre categorías: el presupuesto se ajusta, pero no se estira.',
     },
     {
       kind: 'activity',
@@ -84,7 +92,7 @@ export const tuPrimerPresupuesto: Lesson = {
         scenario: semanaDe200,
         initial: { comida: 0, transporte: 0, gustos: 0, ahorro: 0 },
         insight:
-          'Con **$125** de necesidades te quedan **$75** para repartir entre el cine y tus audífonos. Cada peso que mueves de un lado a otro tiene un ==costo de oportunidad==: el cine completo deja tu ahorro en $5 a la semana; sin cine, llegas a tus audífonos en 8 semanas.',
+          'Con **$125** de necesidades te quedan **$75** para repartir entre el cine y tus audífonos. Cada peso que mueves tiene un ==costo de oportunidad==: el cine completo deja tu ahorro en $5 a la semana; sin cine, llegas a tus audífonos en 8 semanas.',
       },
     },
     {
@@ -92,29 +100,15 @@ export const tuPrimerPresupuesto: Lesson = {
       title: 'Comprueba lo que aprendiste',
       questions: [
         {
-          kind: 'choice',
-          id: 'primer-paso',
-          prompt: '¿Cuál es el primer paso para hacer un presupuesto?',
-          options: [
-            {
-              id: 'gusto',
-              label: 'Comprar primero lo que más te gusta',
-              correct: false,
-              feedback: 'Eso es justo lo que un presupuesto evita: primero van las necesidades.',
-            },
-            {
-              id: 'ingresos',
-              label: 'Saber cuánto dinero vas a recibir',
-              correct: true,
-              feedback: 'Correcto: no puedes repartir lo que no sabes que tienes.',
-            },
-            {
-              id: 'prestado',
-              label: 'Pedir dinero prestado por si acaso',
-              correct: false,
-              feedback: 'Un presupuesto parte de lo que sí tienes, no de dinero prestado.',
-            },
+          kind: 'order',
+          id: 'pasos',
+          prompt: 'Ordena los pasos para armar tu presupuesto.',
+          items: [
+            { id: 'ingresos', label: 'Calcula cuánto vas a recibir' },
+            { id: 'necesidades', label: 'Aparta lo que necesitas' },
+            { id: 'resto', label: 'Reparte lo demás entre ahorro y gustos' },
           ],
+          explanation: 'No puedes repartir lo que no sabes que tienes. Después van las necesidades y, al final, lo demás.',
         },
         {
           kind: 'number',
@@ -151,31 +145,11 @@ export const tuPrimerPresupuesto: Lesson = {
           ],
         },
         {
-          kind: 'choice',
+          kind: 'truefalse',
           id: 'imprevisto',
-          prompt:
-            'A media semana te piden **$30** para un trabajo en equipo que no tenías contemplado. ¿Qué haces con tu presupuesto?',
-          options: [
-            {
-              id: 'ignoro',
-              label: 'Lo pago y sigo gastando como si nada',
-              correct: false,
-              feedback: 'Si no ajustas, al final de la semana te faltarán $30 para algo que sí habías planeado.',
-            },
-            {
-              id: 'comida',
-              label: 'Dejo de comer en la escuela un par de días',
-              correct: false,
-              feedback: 'La comida es una necesidad. Mejor recorta de tus gustos o del ahorro de esta semana.',
-            },
-            {
-              id: 'ajusto',
-              label: 'Ajusto: tomo los $30 de mis gustos o de mi ahorro de esta semana',
-              correct: true,
-              feedback:
-                'Correcto: el presupuesto se ajusta moviendo dinero entre categorías, sin tocar lo indispensable.',
-            },
-          ],
+          prompt: 'Si a media semana te piden **$30** que no tenías contemplados, lo mejor es dejar de comer en la escuela.',
+          answer: false,
+          explanation: 'Falso: la comida es una necesidad. Mejor toma los $30 de tus gustos o de tu ahorro de esa semana.',
         },
       ],
     },

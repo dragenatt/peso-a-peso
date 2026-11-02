@@ -3,6 +3,7 @@ import type { IdeaStep } from '../../../content/types'
 import { ActionBar } from '../../../ui/ActionBar'
 import { FocusFrame } from '../../../ui/FocusLayout'
 import { RichText } from '../../../ui/RichText'
+import { VisualView } from '../../visuals/VisualView'
 import { DataNotes } from './DataNotes'
 import styles from './steps.module.css'
 
@@ -39,6 +40,8 @@ export function IdeaView({ step, headingRef, onBack, onNext }: IdeaViewProps) {
             </p>
           ))}
         </div>
+
+        {step.visual && <VisualView visual={step.visual} />}
 
         {step.formula && <Formula text={step.formula} />}
 

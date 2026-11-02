@@ -14,11 +14,11 @@ export const introduccionALosIntereses: Lesson = {
       title: '¿Alcancía o cuenta?',
       character: { name: 'Ximena', age: 12 },
       body: [
-        'Ximena tiene **$2,000** que le regalaron en su cumpleaños. No piensa usarlos pronto: quiere guardarlos **3 años**, hasta que entre a la prepa.',
+        'Ximena tiene **$2,000** que le regalaron en su cumpleaños y quiere guardarlos **3 años**.',
         'Puede dejarlos en su alcancía o en una cuenta que paga **10 % de interés al año**.',
       ],
       prediction: {
-        question: 'Si deja sus $2,000 en la cuenta durante 3 años, ¿cuánto crees que tendrá al final?',
+        question: 'Si los deja 3 años en la cuenta, ¿cuánto tendrá al final?',
         options: [
           { id: '2000', label: '$2,000, igual que en la alcancía' },
           { id: '2200', label: '$2,200' },
@@ -34,33 +34,43 @@ export const introduccionALosIntereses: Lesson = {
       kind: 'idea',
       title: 'El interés es el precio del dinero',
       body: [
-        'Cuando guardas dinero en una cuenta, el banco lo usa para prestar y te paga un ==interés== a cambio. Cuando tú pides prestado, pasa al revés: tú pagas el interés.',
-        'El interés depende de cuánto dinero es (el ==capital==), de qué porcentaje se cobra (la **tasa**) y de cuánto tiempo pasa. Una tasa de **10 % al año** quiere decir **$10 por cada $100**, cada año.',
+        'Si guardas dinero en una cuenta, el banco te paga un ==interés==. Si pides prestado, tú lo pagas.',
+        'Depende de cuánto dinero es (el ==capital==), del porcentaje (la **tasa**) y del tiempo. **10 % al año** son **$10 por cada $100**, cada año.',
       ],
+      visual: {
+        type: 'bars',
+        title: '$1,000 en una cuenta que paga 10 % al año',
+        format: 'money',
+        bars: [
+          { label: 'Hoy', value: 1000 },
+          { label: 'Después de 1 año', value: 1100 },
+          { label: 'Después de 2 años', value: 1200 },
+        ],
+        reference: { value: 1000, label: 'En la alcancía' },
+      },
       formula: 'Interés = Capital × Tasa × Tiempo',
       keyTerm: {
         term: 'Interés simple',
-        definition:
-          'Cuando el interés se calcula siempre sobre el capital inicial, todos los años ganas lo mismo. Si los intereses se suman a tu saldo y también ganan intereses, se llama interés compuesto.',
+        definition: 'Se calcula siempre sobre el capital inicial: cada año ganas lo mismo.',
       },
       fictional: 'La tasa de 10 % es un ejemplo para explicar qué quiere decir un porcentaje.',
     },
     {
       kind: 'example',
       title: 'Ganar intereses o pagarlos',
-      intro: 'La cuenta es la misma para los dos lados: capital × tasa × tiempo.',
+      intro: 'La misma cuenta sirve para ganar o pagar:',
       cases: [
         {
-          text: 'Andrés deposita **$1,000** en una cuenta que paga **10 % al año** y los deja **2 años**. Cada año gana $100.',
+          text: 'Andrés deposita **$1,000** al **10 % anual** durante **2 años**.',
           verdict: 'Gana $200',
         },
         {
-          text: 'Su hermana pide prestados **$1,000** al **5 % mensual** y los paga en **6 meses**. Cada mes paga $50 de interés.',
+          text: 'Su hermana pide **$1,000** al **5 % mensual** y los paga en **6 meses**. Cada mes paga $50.',
           verdict: 'Paga $300',
         },
       ],
       takeaway:
-        'Fíjate si una tasa es al mes o al año: **5 % al mes son $60 por cada $100 en un año**. Para comparar créditos existe el ==CAT== (costo anual total): una sola cifra al año que incluye los intereses y las comisiones.',
+        'Fíjate si la tasa es al mes o al año: **5 % al mes son $60 por cada $100 en un año**. Para comparar créditos, usa el ==CAT==.',
       sources: [sources.cat],
       fictional: 'Las tasas de estos ejemplos son ficticias.',
     },
@@ -68,7 +78,7 @@ export const introduccionALosIntereses: Lesson = {
       kind: 'activity',
       title: 'Alcancía contra cuenta',
       instructions:
-        'Mueve el control para elegir cuántos años deja Ximena sus $2,000 en la cuenta, y compara con lo que tendría en la alcancía.',
+        'Mueve el control para elegir cuántos años deja Ximena sus $2,000 en la cuenta, y compara con su alcancía.',
       activity: {
         type: 'interest',
         person: 'Ximena',
@@ -76,7 +86,7 @@ export const introduccionALosIntereses: Lesson = {
         rate: 10,
         years: { max: 10, initial: 1 },
         insight:
-          'La alcancía guarda tu dinero, pero no lo hace crecer. En una cuenta con ==interés simple==, cada año ganas lo mismo: capital × tasa. Por eso, con más tiempo o con más capital, ganas más intereses. Y hay otra razón para no dejarlo todo en la alcancía: los precios suben con el tiempo. Lo verás en la siguiente lección.',
+          'La alcancía guarda tu dinero, pero no lo hace crecer. Con ==interés simple==, cada año ganas lo mismo: capital × tasa. Con más tiempo o más capital, ganas más. Y hay otra razón para no dejarlo todo en la alcancía: los precios suben. Lo verás en la siguiente lección.',
       },
       fictional: 'La tasa de 10 % es de ejemplo.',
     },
@@ -94,29 +104,13 @@ export const introduccionALosIntereses: Lesson = {
           explanation: 'El 8 % de $1,500 son $120 al año. En 2 años: $120 × 2 = **$240**.',
         },
         {
-          kind: 'choice',
-          id: 'que-significa',
-          prompt: '¿Qué quiere decir que una cuenta pague **10 % al año**?',
-          options: [
-            {
-              id: 'diez',
-              label: 'Que cada año ganas $10, tengas lo que tengas',
-              correct: false,
-              feedback: 'El 10 % depende de cuánto tengas: con $500 ganas $50 al año; con $2,000, $200.',
-            },
-            {
-              id: 'por-cada-100',
-              label: 'Que cada año ganas $10 por cada $100 que tienes',
-              correct: true,
-              feedback: 'Correcto: por eso con $2,000 ganas $200 al año.',
-            },
-            {
-              id: 'veces',
-              label: 'Que tu dinero se multiplica por 10',
-              correct: false,
-              feedback: 'Un 10 % es la décima parte de tu dinero. Multiplicarlo por 10 sería ganar 900 %.',
-            },
-          ],
+          kind: 'fill',
+          id: 'formula',
+          prompt: 'Completa la fórmula del interés simple.',
+          sentence: 'Interés = ___ × ___ × Tiempo',
+          answers: ['Capital', 'Tasa'],
+          distractors: ['Precio', 'Ahorro'],
+          explanation: 'El interés depende de cuánto dinero es, del porcentaje que se cobra y de cuánto tiempo pasa.',
         },
         {
           kind: 'number',
@@ -124,33 +118,14 @@ export const introduccionALosIntereses: Lesson = {
           prompt: 'Te prestan **$1,000** al **5 % mensual**. ¿Cuánto pagas de intereses en **12 meses**?',
           answer: 600,
           unit: 'pesos',
-          explanation:
-            'El 5 % de $1,000 son $50 al mes. En 12 meses: $50 × 12 = **$600**, más de la mitad de lo que te prestaron.',
+          explanation: 'El 5 % de $1,000 son $50 al mes. En 12 meses: $50 × 12 = **$600**, más de la mitad de lo que te prestaron.',
         },
         {
-          kind: 'choice',
-          id: 'quien-cobra',
-          prompt: 'Tu hermano compra un celular a crédito y paga intereses. ¿Quién recibe esos intereses?',
-          options: [
-            {
-              id: 'quien-presta',
-              label: 'Quien le prestó el dinero, por ejemplo, el banco o la tienda',
-              correct: true,
-              feedback: 'Así es: quien presta cobra intereses por dejarte usar su dinero.',
-            },
-            {
-              id: 'el',
-              label: 'Tu hermano, porque compró',
-              correct: false,
-              feedback: 'Es al revés: quien pide prestado es quien paga los intereses.',
-            },
-            {
-              id: 'nadie',
-              label: 'Nadie: comprar a crédito cuesta lo mismo que de contado',
-              correct: false,
-              feedback: 'Si el crédito cobra intereses, terminas pagando más que el precio de contado.',
-            },
-          ],
+          kind: 'truefalse',
+          id: 'credito',
+          prompt: 'Si compras algo a crédito con intereses, terminas pagando más que el precio de contado.',
+          answer: true,
+          explanation: 'Verdadero: los intereses se suman al precio. Por eso conviene comparar el CAT antes de pedir prestado.',
         },
       ],
     },

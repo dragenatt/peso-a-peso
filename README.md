@@ -25,6 +25,7 @@ Aplicación educativa de finanzas personales para estudiantes mexicanos, empezan
 
   Las cifras reales de México (inflación, meta de Banxico, seguro del IPAB) vienen de INEGI, Banxico y CONDUSEF, y los derechos del consumidor, de PROFECO; cada pantalla muestra su fuente con liga y fecha. Las tasas y los rendimientos inventados para hacer cuentas se avisan como ejemplo. Las lecciones no recomiendan productos, marcas ni instituciones financieras.
 - **Practicar**: tres retos con el simulador de presupuesto y objetivos verificables.
+- **Lecciones ligeras y visuales**: cada «La idea» trae una gráfica (barras, billete, flujo, rangos o grupos), y «Comprueba» mezcla opción múltiple, números, verdadero o falso, ordenar, unir parejas y completar, todo con toques. Una prueba vigila que cada pantalla se lea de un vistazo.
 - **Progreso local**: se guarda en el navegador, se retoma donde te quedaste y se puede borrar desde *Tu perfil*. Sin cuentas ni servidor.
 
 ## Cómo correrla
@@ -58,7 +59,8 @@ src/
 ├── content/       El contenido: tipos, plan de estudios, lecciones y retos
 ├── features/
 │   ├── lesson/      Reproductor de lecciones y un componente por tipo de paso
-│   ├── quiz/        Preguntas y su evaluación
+│   ├── quiz/        Preguntas (seis tipos), su evaluación y sus entradas
+│   ├── visuals/     Gráficas de «La idea»
 │   ├── activities/  Trueque, clasificar, semana de gastos, meta de ahorro, presupuesto, banco, intereses, inflación, ¿cuál conviene?, riesgo
 │   ├── practice/    Retos de práctica
 │   └── progress/    Estado del progreso, selectores y almacenamiento
@@ -72,9 +74,9 @@ src/
 Las lecciones son datos. Para crear una:
 
 1. Copia una lección de `src/content/nivel-1/` (`unidad-1/`, `unidad-2/` o `unidad-3/`) y cambia su contenido. Cada lección tiene cinco pasos en este orden: `situation`, `idea`, `example`, `activity` y `quiz`; el cierre se genera solo.
-2. Elige una actividad existente (`barter`, `sort`, `ledger`, `savings-goal`, `budget`, `bank`, `interest`, `inflation`, `compare` o `risk`) y dale sus datos.
+2. Elige una actividad existente (`barter`, `sort`, `ledger`, `savings-goal`, `budget`, `bank`, `interest`, `inflation`, `compare` o `risk`) y dale sus datos. «La idea» lleva una gráfica (`visual`: `bars`, `bill`, `flow`, `range` o `groups`) y «Comprueba», al menos dos tipos de pregunta (`choice`, `number`, `truefalse`, `order`, `match` o `fill`).
 3. Agrégala a su unidad en `src/content/curriculum.ts` (si estaba como `planned`, reemplázala).
-4. Corre `npm test`: la prueba de contenido revisa la estructura, que cada pregunta tenga una sola respuesta correcta con explicación, que los retos se puedan lograr y que cada porcentaje diga de dónde sale.
+4. Corre `npm test`: la prueba de contenido revisa la estructura, que cada pregunta tenga una sola respuesta correcta con explicación, que los retos se puedan lograr, que cada porcentaje diga de dónde sale y que ninguna pantalla pase su tope de palabras (los topes están en `docs/PLAN.md`).
 
 En los textos, `**texto**` pone negritas y `==texto==` resalta el término clave con marcatextos. Entre la cifra y el `%` va un espacio duro (U+00A0), para que no queden en renglones distintos.
 
