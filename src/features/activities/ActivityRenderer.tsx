@@ -2,9 +2,11 @@ import type { ActivityConfig } from '../../content/types'
 import { BankActivityView } from './bank/BankActivityView'
 import { BarterActivityView } from './barter/BarterActivityView'
 import { BudgetActivityView } from './budget/BudgetActivityView'
+import { CompareActivityView } from './compare/CompareActivityView'
 import { InflationActivityView } from './inflation/InflationActivityView'
 import { InterestActivityView } from './interest/InterestActivityView'
 import { LedgerActivityView } from './ledger/LedgerActivityView'
+import { RiskActivityView } from './risk/RiskActivityView'
 import { SavingsGoalActivityView } from './savings/SavingsGoalActivityView'
 import { SortActivityView } from './sort/SortActivityView'
 import type { ActivityOutcome } from './types'
@@ -34,5 +36,9 @@ export function ActivityRenderer({ config, revealed, onOutcome }: ActivityRender
       return <InterestActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
     case 'inflation':
       return <InflationActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
+    case 'compare':
+      return <CompareActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
+    case 'risk':
+      return <RiskActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
   }
 }

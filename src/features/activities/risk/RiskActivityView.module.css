@@ -1,0 +1,129 @@
+.risk {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.figure {
+  display: grid;
+  gap: 2px;
+}
+
+.right {
+  text-align: right;
+}
+
+.figureLabel {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.figureValue {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* El billete, como en el presupuesto: se divide en el tono de cada opción */
+.bill {
+  display: flex;
+  gap: 2px;
+  height: 52px;
+  padding: 5px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 3px var(--surface),
+    inset 0 0 0 4px var(--grid-line);
+}
+
+.segment {
+  flex-basis: 0;
+  min-width: 0;
+  border-radius: 7px;
+  transition: flex-grow var(--dur-med) var(--ease-out);
+}
+
+.rows {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.row {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.sliderRow {
+  padding-bottom: 0;
+}
+
+/* La cuenta no tiene control: recibe lo que no se invierte */
+.safeHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.safeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 700;
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.safeValue {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.safeHint {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.message {
+  margin-top: -14px;
+  padding-bottom: var(--sp-3);
+  color: var(--warn);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.message:empty {
+  padding-bottom: var(--sp-2);
+}
+
+.projection {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.projectionTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+}

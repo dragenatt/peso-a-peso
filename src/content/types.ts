@@ -9,9 +9,21 @@
  */
 import type { Trader } from '../lib/barter'
 import type { Allocation, BudgetScenario, Criterion } from '../lib/budget'
+import type { InvestmentOption } from '../lib/investing'
 import type { Movement } from '../lib/ledger'
+import type { Offer } from '../lib/shopping'
 
-export type LessonIcon = 'coins' | 'scale' | 'arrows' | 'piggy' | 'pie' | 'bank' | 'percent' | 'trend'
+export type LessonIcon =
+  | 'coins'
+  | 'scale'
+  | 'arrows'
+  | 'piggy'
+  | 'pie'
+  | 'bank'
+  | 'percent'
+  | 'trend'
+  | 'basket'
+  | 'updown'
 
 export interface Level {
   id: string
@@ -147,6 +159,8 @@ export type ActivityConfig =
   | BankActivity
   | InterestActivity
   | InflationActivity
+  | CompareActivity
+  | RiskActivity
 
 export interface BarterActivity {
   type: 'barter'
@@ -237,6 +251,51 @@ export interface InflationActivity {
   initialRate: string
   years: { max: number; initial: number }
   insight: string
+}
+
+/** ¿Cuál conviene? Elegir entre dos presentaciones o una promoción, y ver el precio por unidad. */
+export interface CompareActivity {
+  type: 'compare'
+  rounds: CompareRound[]
+  insight: string
+}
+
+export interface CompareRound {
+  id: string
+  product: string
+  /** Para qué se compra y cuánto se usa: decide si lo que sobra se aprovecha. */
+  context: string
+  /** Unidades que de verdad se usan. Si falta, se aprovecha todo lo que se compra. */
+  uses?: number
+  /** Cómo se compara: cada pieza (`per: 1`) o cada 100 g o 100 ml (`per: 100`). */
+  unit: { per: number; label: string }
+  options: CompareOption[]
+  /** Por qué conviene la que conviene; se muestra al revisar. */
+  feedback: string
+}
+
+export interface CompareOption extends Offer {
+  id: string
+  /** «Caja de 300 g», «Promoción 3×2». */
+  label: string
+}
+
+/** Repartir un ahorro entre opciones con distinto riesgo y ver un año bueno, uno normal y uno malo. */
+export interface RiskActivity {
+  type: 'risk'
+  person: string
+  /** Lo que se reparte. */
+  money: number
+  step: number
+  /** De menor a mayor riesgo. La primera es la segura: se queda con lo que no se invierte. */
+  options: RiskOption[]
+  insight: string
+}
+
+export interface RiskOption extends InvestmentOption {
+  label: string
+  /** Su color sale de la rampa de riesgo de tokens.css. */
+  risk: 'bajo' | 'medio' | 'alto'
 }
 
 export interface QuizStep {

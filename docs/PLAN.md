@@ -91,7 +91,7 @@ Además: pantalla de «No encontrado» para rutas inexistentes.
 |---|---|---|
 | **1 · El dinero y tú** | ¿Qué es el dinero? · Necesidades y deseos · Ingresos y gastos · ¿Qué es el ahorro? · Tu primer presupuesto | **Completa en el MVP** |
 | **2 · El dinero en el mundo** | ¿Qué son los bancos? · Introducción a los intereses · Conceptos básicos de inflación | **Completa** |
-| 3 · Decidir con cabeza | Consumo responsable · Introducción al riesgo y las inversiones | En preparación |
+| **3 · Decidir con cabeza** | Consumo responsable · Introducción al riesgo y las inversiones | **Completa** |
 
 Niveles 2 (preparatoria) y 3 (universidad) quedan en la hoja de ruta; la estructura de datos ya los admite.
 
@@ -113,6 +113,13 @@ Niveles 2 (preparatoria) y 3 (universidad) quedan en la hoja de ruta; la estruct
 | Introducción a los intereses | Ximena guarda $2,000 tres años: ¿alcancía o cuenta al 10 % (de ejemplo)? | **Alcancía contra cuenta:** mueve los años y mira crecer el interés simple | Interés = capital × tasa × tiempo; tasa mensual contra anual; CAT |
 | Conceptos básicos de inflación | Renata juntó $500 para unos tenis que ya cuestan $540 | **¿Cuánto compran tus $100?:** elige una inflación real (meta de Banxico, sept. 2026, ago. 2022) y mueve los años | Inflación y poder de compra; INEGI la mide; meta de 3 %; GAT real |
 
+### Unidad 3 · Detalle
+
+| Lección | Situación | Actividad (Pruébalo) | Idea clave |
+|---|---|---|---|
+| Consumo responsable | Fernanda toma un yogur por semana y hoy hay 3×2: ¿le conviene? | **¿Cuál conviene?:** cuatro compras (dos tamaños y dos 3×2); al revisar, el precio por unidad y lo que sobra salen de la cuenta | Precio por unidad = precio ÷ cantidad; una promoción solo ahorra si aprovechas lo que compras; el precio exhibido se respeta (PROFECO) |
+| Introducción al riesgo y las inversiones | A Iker le dicen que meta sus $5,000 en una inversión que ganó 30 % el año pasado | **Reparte los ahorros de Iker:** mueve dinero de la cuenta a inversiones de riesgo medio y alto, y mira cuánto tendría tras un año bueno, uno normal y uno malo | Invertir sin garantía; a mayor rendimiento esperado, mayor riesgo; diversificar; nadie garantiza ganancias altas; el IPAB no cubre inversiones |
+
 ### Practicar · Retos con situaciones reales
 
 Los tres usan el mismo simulador de presupuesto con datos distintos:
@@ -121,7 +128,7 @@ Los tres usan el mismo simulador de presupuesto con datos distintos:
 2. **La salida del sábado:** organizar $350 para el cumpleaños de un amigo, con dinero para imprevistos.
 3. **Audífonos en 8 semanas:** llegar a una meta de $600 con $250 semanales sin descuidar lo necesario.
 
-Los precios son ejemplos verosímiles para una situación ficticia, no datos oficiales. Las cifras reales de México (inflación, tasas, comisiones) se toman de INEGI, Banxico o CONDUSEF, se registran en `src/content/fuentes.ts` y cada pantalla las cita al pie con liga y fecha. Cuando una tasa es inventada para hacer cuentas, la pantalla lo avisa. La prueba de contenido exige una de las dos cosas en cada pantalla con un porcentaje.
+Los precios son ejemplos verosímiles para una situación ficticia, no datos oficiales. Las cifras reales de México (inflación, tasas, comisiones) se toman de INEGI, Banxico o CONDUSEF, y los derechos del consumidor, de PROFECO; se registran en `src/content/fuentes.ts` y cada pantalla las cita al pie con liga y fecha. Cuando una tasa o un rendimiento son inventados para hacer cuentas, la pantalla lo avisa. La prueba de contenido exige una de las dos cosas en cada pantalla con un porcentaje. Es contenido educativo: no recomienda productos, marcas ni instituciones financieras.
 
 ## 6. Arquitectura técnica
 
@@ -174,7 +181,7 @@ type Step =
   | { kind: 'quiz'; title; questions: Question[] }
 ```
 
-- `ActivityConfig` dice qué actividad usar y con qué datos (`barter`, `sort`, `ledger`, `savings-goal`, `budget`, `bank`, `interest`, `inflation`). Agregar una lección nueva con una actividad existente no requiere código de interfaz.
+- `ActivityConfig` dice qué actividad usar y con qué datos (`barter`, `sort`, `ledger`, `savings-goal`, `budget`, `bank`, `interest`, `inflation`, `compare`, `risk`). Agregar una lección nueva con una actividad existente no requiere código de interfaz.
 - Los pasos con cifras llevan `sources` (fuentes oficiales con liga y fecha) o `fictional` (aviso de cifra de ejemplo); se muestran al pie de la pantalla.
 - `Question` admite opción múltiple, respuesta numérica y clasificación; cada opción trae su propia explicación.
 - La pantalla de cierre se genera con el resumen de la lección y las respuestas del estudiante.
@@ -221,12 +228,13 @@ AA como mínimo: contraste, foco visible, navegación con teclado, objetivos tá
 
 ### Después del MVP (en orden sugerido)
 
-1. Unidad 3 del Nivel 1 (consumo responsable, riesgo). La Unidad 2 (bancos, intereses, inflación con datos citados de INEGI, Banxico y CONDUSEF) ya está.
-2. Funcionamiento sin conexión instalable (PWA con service worker).
-3. Modo docente: códigos de grupo y avance del grupo, con cuentas y base de datos.
-4. Niveles 2 y 3, reutilizando el motor y sumando actividades (interés compuesto, tarjetas de crédito).
-5. Medición del aprendizaje (prueba antes y después) con consentimiento, como en InvesTracker.
-6. Publicación web.
+El Nivel 1 ya está completo: unidades 1, 2 y 3, con datos citados de INEGI, Banxico, CONDUSEF y PROFECO.
+
+1. Funcionamiento sin conexión instalable (PWA con service worker).
+2. Modo docente: códigos de grupo y avance del grupo, con cuentas y base de datos.
+3. Niveles 2 y 3, reutilizando el motor y sumando actividades (interés compuesto, tarjetas de crédito).
+4. Medición del aprendizaje (prueba antes y después) con consentimiento, como en InvesTracker.
+5. Publicación web.
 
 ## 9. Fuera del MVP, a propósito
 

@@ -6,7 +6,9 @@ import {
   Percent,
   PiggyBank,
   Scale,
+  ShoppingBasket,
   TrendingUp,
+  TrendingUpDown,
   type LucideProps,
 } from 'lucide-react'
 import type { LessonIcon as LessonIconName } from '../content/types'
@@ -20,6 +22,8 @@ const ICONS = {
   bank: Landmark,
   percent: Percent,
   trend: TrendingUp,
+  basket: ShoppingBasket,
+  updown: TrendingUpDown,
 } satisfies Record<LessonIconName, unknown>
 
 export function LessonIcon({ name, ...props }: { name: LessonIconName } & LucideProps) {

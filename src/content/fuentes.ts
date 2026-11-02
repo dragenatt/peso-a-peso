@@ -40,4 +40,34 @@ export const sources = {
     url: 'https://revista.condusef.gob.mx/usuario-inteligente/mito-o-verdad/2023/04/cuentas-de-ahorro-para-menores/',
     date: 'publicado el 1 de abril de 2023',
   },
+  unitPrice: {
+    label: 'PROFECO, «Útiles escolares», sección «Cálculo por unidad de medida»',
+    url: 'https://www.gob.mx/profeco/es/articulos/utiles-escolares',
+    date: 'publicado el 29 de julio de 2016',
+  },
+  displayedPrice: {
+    label: 'PROFECO, «Verificadores de precios en establecimientos comerciales»',
+    url: 'https://www.gob.mx/profeco/documentos/verificadores-de-precios-en-establecimientos-comerciales',
+    date: 'publicado el 13 de junio de 2011',
+  },
+  consumerRights: {
+    label: 'PROFECO, «Profeco conmemora el Día Mundial de los Derechos del Consumidor»',
+    url: 'https://www.gob.mx/profeco/prensa/profeco-conmemora-el-dia-mundial-de-los-derechos-del-consumidor-conoces-tus-derechos',
+    date: 'publicado el 15 de marzo de 2025',
+  },
+  promotions: {
+    label: 'PROFECO, «Oferta y promoción: Revista del Consumidor explica sus diferencias previo al Buen Fin»',
+    url: 'https://www.gob.mx/profeco/prensa/oferta-y-promocion-revista-del-consumidor-explica-sus-diferencias-previo-al-buen-fin',
+    date: 'publicado el 8 de noviembre de 2025',
+  },
+  investing: {
+    label: 'CONDUSEF, «Inversión», Educa tu cartera',
+    url: 'https://webappsos.condusef.gob.mx/EducaTuCartera/inversion.html',
+    date: 'consultado el 2 de noviembre de 2026',
+  },
+  investmentMyths: {
+    label: 'CONDUSEF, «Mitos alrededor de las inversiones»',
+    url: 'https://www.gob.mx/condusef/articulos/mitos-alrededor-de-las-inversiones',
+    date: 'publicado el 15 de marzo de 2019',
+  },
 } satisfies Record<string, Source>

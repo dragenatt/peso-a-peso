@@ -48,6 +48,15 @@
   --cat-regalo: #1baf7a;
   --cat-ahorro: #2a78d6;
 
+  /*
+   * Riesgo de una inversión: tiene orden (bajo, medio, alto), así que es una
+   * sola tinta de claro a oscuro y no colores de categoría. Rampa azul de la
+   * skill dataviz (pasos 250, 450 y 650), validada como ordinal sobre blanco.
+   */
+  --risk-bajo: #86b6ef;
+  --risk-medio: #2a78d6;
+  --risk-alto: #104281;
+
   /* Tipografía */
   --font-display: 'Lexend Variable', 'Lexend', system-ui, sans-serif;
   --font-text: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;

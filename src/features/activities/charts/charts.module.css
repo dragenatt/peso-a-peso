@@ -187,3 +187,86 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Ganancia o pérdida: las barras suben o bajan desde la raya de lo que se puso */
+.chartTitle {
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+}
+
+.glPlot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 160px;
+  /* Espacio para la cifra arriba de la barra más alta y debajo de la más baja */
+  margin: var(--sp-5) 0;
+}
+
+.glZero {
+  position: absolute;
+  top: calc(var(--zero) * 100%);
+  right: 0;
+  left: 0;
+  z-index: 1;
+  border-top: 1.5px solid var(--ink);
+}
+
+.glColumn {
+  position: relative;
+}
+
+.glBar {
+  position: absolute;
+  left: 50%;
+  width: 24px;
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+  background: var(--ink-soft);
+  transition:
+    top var(--dur-med) var(--ease-out),
+    height var(--dur-med) var(--ease-out);
+}
+
+.glLoss {
+  border-radius: 0 0 4px 4px;
+  background: var(--warn);
+}
+
+.glValue {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 4px;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.glLoss .glValue {
+  top: 100%;
+  bottom: auto;
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.glLabels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.glLabel {
+  display: grid;
+}
+
+.glName {
+  color: var(--ink);
+  font-weight: 700;
+}

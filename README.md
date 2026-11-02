@@ -19,7 +19,11 @@ Aplicación educativa de finanzas personales para estudiantes mexicanos, empezan
   2. Introducción a los intereses (actividad: alcancía contra cuenta con interés simple)
   3. Conceptos básicos de inflación (actividad: cuánto compran tus $100 cuando suben los precios)
 
-  Las cifras reales de México (inflación, meta de Banxico, seguro del IPAB) vienen de INEGI, Banxico y CONDUSEF, y cada pantalla muestra su fuente con liga y fecha. Las tasas inventadas para hacer cuentas se avisan como ejemplo.
+  Y la Unidad 3, *Decidir con cabeza*, que cierra el Nivel 1:
+  1. Consumo responsable (actividad: ¿cuál conviene?, con el precio por unidad de dos presentaciones y promociones de 3×2)
+  2. Introducción al riesgo y las inversiones (actividad: reparte un ahorro entre opciones de distinto riesgo y mira un año bueno, uno normal y uno malo)
+
+  Las cifras reales de México (inflación, meta de Banxico, seguro del IPAB) vienen de INEGI, Banxico y CONDUSEF, y los derechos del consumidor, de PROFECO; cada pantalla muestra su fuente con liga y fecha. Las tasas y los rendimientos inventados para hacer cuentas se avisan como ejemplo. Las lecciones no recomiendan productos, marcas ni instituciones financieras.
 - **Practicar**: tres retos con el simulador de presupuesto y objetivos verificables.
 - **Progreso local**: se guarda en el navegador, se retoma donde te quedaste y se puede borrar desde *Tu perfil*. Sin cuentas ni servidor.
 
@@ -55,10 +59,10 @@ src/
 ├── features/
 │   ├── lesson/      Reproductor de lecciones y un componente por tipo de paso
 │   ├── quiz/        Preguntas y su evaluación
-│   ├── activities/  Trueque, clasificar, semana de gastos, meta de ahorro, presupuesto, banco, intereses, inflación
+│   ├── activities/  Trueque, clasificar, semana de gastos, meta de ahorro, presupuesto, banco, intereses, inflación, ¿cuál conviene?, riesgo
 │   ├── practice/    Retos de práctica
 │   └── progress/    Estado del progreso, selectores y almacenamiento
-├── lib/           Lógica pura, sin React: dinero, presupuesto, ahorro, saldo, trueque, banco, intereses, inflación
+├── lib/           Lógica pura, sin React: dinero, presupuesto, ahorro, saldo, trueque, banco, intereses, inflación, compras, inversión
 ├── ui/            Componentes base
 └── styles/        tokens.css (colores, tipografía, espacios) y base.css
 ```
@@ -67,19 +71,19 @@ src/
 
 Las lecciones son datos. Para crear una:
 
-1. Copia una lección de `src/content/nivel-1/unidad-1/` o `unidad-2/` y cambia su contenido. Cada lección tiene cinco pasos en este orden: `situation`, `idea`, `example`, `activity` y `quiz`; el cierre se genera solo.
-2. Elige una actividad existente (`barter`, `sort`, `ledger`, `savings-goal`, `budget`, `bank`, `interest` o `inflation`) y dale sus datos.
+1. Copia una lección de `src/content/nivel-1/` (`unidad-1/`, `unidad-2/` o `unidad-3/`) y cambia su contenido. Cada lección tiene cinco pasos en este orden: `situation`, `idea`, `example`, `activity` y `quiz`; el cierre se genera solo.
+2. Elige una actividad existente (`barter`, `sort`, `ledger`, `savings-goal`, `budget`, `bank`, `interest`, `inflation`, `compare` o `risk`) y dale sus datos.
 3. Agrégala a su unidad en `src/content/curriculum.ts` (si estaba como `planned`, reemplázala).
 4. Corre `npm test`: la prueba de contenido revisa la estructura, que cada pregunta tenga una sola respuesta correcta con explicación, que los retos se puedan lograr y que cada porcentaje diga de dónde sale.
 
 En los textos, `**texto**` pone negritas y `==texto==` resalta el término clave con marcatextos. Entre la cifra y el `%` va un espacio duro (U+00A0), para que no queden en renglones distintos.
 
-**Cifras reales.** Una inflación, tasa o comisión real de México se toma de INEGI, Banxico o CONDUSEF: regístrala en `src/content/fuentes.ts` (con liga y fecha) y ponla en `sources` del paso donde aparece. Si la cifra es inventada para hacer cuentas, dilo en `fictional`. Las dos se muestran al pie de la pantalla.
+**Cifras reales.** Una inflación, tasa o comisión real de México se toma de INEGI, Banxico, CONDUSEF, PROFECO u otra página oficial gob.mx: regístrala en `src/content/fuentes.ts` (con liga y fecha) y ponla en `sources` del paso donde aparece. Si la cifra es inventada para hacer cuentas, dilo en `fictional`. Las dos se muestran al pie de la pantalla.
 
 ## Decisiones principales
 
 - **Situación antes que definición** y **predice, observa, explica**: el estudiante predice qué pasará y la actividad se lo confirma o corrige.
 - **Sin puntos, rachas ni rankings.** El puntaje («3 de 4») orienta el repaso; completar no depende de aprobar.
 - **El simulador no deja gastar más de lo que hay**: para subir una categoría hay que bajar otra (costo de oportunidad).
-- **Colores de categoría validados para daltonismo** y siempre acompañados de su etiqueta.
+- **Colores de categoría validados para daltonismo** y siempre acompañados de su etiqueta. El riesgo, que tiene orden (bajo, medio, alto), usa una sola tinta de claro a oscuro.
 - **Progreso detrás de una interfaz** (`ProgressStore`): para cuentas de usuario y base de datos se cambia la implementación, no los componentes. Si la app está abierta en dos pestañas, se sincronizan.

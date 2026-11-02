@@ -1,0 +1,137 @@
+.rounds {
+  display: grid;
+  gap: var(--sp-3);
+  list-style: none;
+}
+
+.round {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.head {
+  display: grid;
+  gap: 2px;
+}
+
+.product {
+  font-weight: 700;
+}
+
+.context {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+/* Cada opción es una etiqueta de anaquel: qué es y cuánto cuesta */
+.option {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 2px;
+  min-height: var(--tap);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-align: left;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+
+.option[aria-pressed='true'] {
+  border-color: var(--pen);
+  background: var(--pen);
+  color: #fff;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.optionLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+}
+
+.optionPrice {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.optionDetail {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+/* Al revisar, la opción que más rinde lleva una palomita y su nombre, no solo color */
+.winner:not([aria-pressed='true']) {
+  border-color: var(--ok);
+}
+
+.winnerTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.winnerTag svg {
+  width: 16px;
+  height: 16px;
+}
+
+.winner:not([aria-pressed='true']) .winnerTag {
+  color: var(--ok);
+}
+
+.right {
+  border-color: var(--ok);
+}
+
+.wrong {
+  border-color: var(--error);
+}
+
+.feedback {
+  display: flex;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.feedback svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+.right .feedback svg {
+  color: var(--ok);
+}
+
+.wrong .feedback svg {
+  color: var(--error);
+}

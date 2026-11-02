@@ -6,9 +6,9 @@ import { tuPrimerPresupuesto } from './nivel-1/unidad-1/tu-primer-presupuesto'
 import { inflacion } from './nivel-1/unidad-2/inflacion'
 import { introduccionALosIntereses } from './nivel-1/unidad-2/introduccion-a-los-intereses'
 import { queSonLosBancos } from './nivel-1/unidad-2/que-son-los-bancos'
-import type { Lesson, Level, PlannedLesson, Unit, UpcomingLevel } from './types'
-
-const planned = (id: string, title: string): PlannedLesson => ({ kind: 'planned', id, title })
+import { consumoResponsable } from './nivel-1/unidad-3/consumo-responsable'
+import { riesgoEInversiones } from './nivel-1/unidad-3/riesgo-e-inversiones'
+import type { Lesson, Level, Unit, UpcomingLevel } from './types'
 
 export const nivel1: Level = {
   id: 'nivel-1',
@@ -35,10 +35,7 @@ export const nivel1: Level = {
       number: 3,
       title: 'Decidir con cabeza',
       summary: 'Comprar con criterio y entender el riesgo antes de pensar en invertir.',
-      lessons: [
-        planned('consumo-responsable', 'Consumo responsable'),
-        planned('riesgo-e-inversiones', 'Introducción al riesgo y las inversiones'),
-      ],
+      lessons: [consumoResponsable, riesgoEInversiones],
     },
   ],
 }

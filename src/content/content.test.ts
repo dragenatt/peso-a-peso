@@ -4,9 +4,11 @@ import { shortestTradePath } from '../lib/barter'
 import { checkCriteria, totalAllocated, type Allocation, type BudgetScenario } from '../lib/budget'
 import { priceAfter } from '../lib/inflation'
 import { simpleInterest } from '../lib/interest'
+import { afterYear, portfolioAfterYear } from '../lib/investing'
 import { balance } from '../lib/ledger'
-import { roundCents } from '../lib/money'
+import { formatMoney, formatPrice, roundCents } from '../lib/money'
 import { weeksToGoal } from '../lib/savings'
+import { bestOffer, buyFor, unitPrice } from '../lib/shopping'
 import { findLesson, nivel1 } from './curriculum'
 import { sources } from './fuentes'
 import { challenges } from './practica/retos'
@@ -35,6 +37,14 @@ const numberAnswer = (lessonId: string, questionId: string) => {
   if (question?.kind !== 'number') throw new Error(`Falta la pregunta numérica ${questionId}`)
   return question.answer
 }
+
+const correctOption = (lessonId: string, questionId: string) => {
+  const question = stepOf(lessonId, 'quiz').questions.find((q) => q.id === questionId)
+  if (question?.kind !== 'choice') throw new Error(`Falta la pregunta de opción múltiple ${questionId}`)
+  return question.options.find((o) => o.correct)?.id
+}
+
+const textOf = (lessonId: string, kind: StepKind) => collectStrings(stepOf(lessonId, kind)).join(' ')
 
 /** Las cifras reales de México solo vienen de INEGI, Banxico o CONDUSEF (o de otra página oficial gob.mx). */
 const OFFICIAL_SITE = /^https:\/\/([a-z]+\.)?(inegi\.org\.mx|banxico\.org\.mx|condusef\.gob\.mx|gob\.mx)\//
@@ -81,7 +91,7 @@ describe('plan de estudios', () => {
     expect(new Set(challenges.map((c) => c.id)).size).toBe(challenges.length)
   })
 
-  it('las unidades 1 y 2 tienen todas sus lecciones disponibles', () => {
+  it('las tres unidades del Nivel 1 tienen todas sus lecciones disponibles', () => {
     const available = (unitId: string) =>
       nivel1.units.find((unit) => unit.id === unitId)?.lessons.map((entry) => `${entry.kind}:${entry.id}`)
     expect(available('el-dinero-y-tu')).toEqual([
@@ -96,6 +106,7 @@ describe('plan de estudios', () => {
       'lesson:introduccion-a-los-intereses',
       'lesson:inflacion',
     ])
+    expect(available('decidir-con-cabeza')).toEqual(['lesson:consumo-responsable', 'lesson:riesgo-e-inversiones'])
   })
 })
 
@@ -255,6 +266,109 @@ describe('las cifras de las historias cuadran', () => {
     expect(priceAfter(100, 3.45, 1)).toBe(103.45) // $100 → $103.45: en la alcancía faltan $3.45
     expect(roundCents(106 - 103.45)).toBe(2.55) // con la cuenta de 6 %, «te sobran $2.55»
     expect(numberAnswer('inflacion', 'cine')).toBe(priceAfter(80, 10, 1))
+  })
+
+  it('las galletas del ejemplo salen en $6, $5 y $4 cada una', () => {
+    expect(unitPrice(24, 4)).toBe(6) // paquete chico
+    expect(unitPrice(50, 10)).toBe(5) // paquete grande
+    expect(unitPrice(2 * 24, 3 * 4)).toBe(4) // 3×2 en paquetes chicos: 12 galletas por $48
+    const verdicts = stepOf('consumo-responsable', 'example').cases?.map((c) => c.verdict)
+    expect(verdicts).toEqual(['$6 cada una', '$5 cada una', '$4 cada una'])
+  })
+
+  it('el 3×2 de Fernanda: cada yogur sale en $10, pero el que se toma le cuesta $30', () => {
+    const yogur = activityOf('consumo-responsable', 'compare').rounds.find((r) => r.id === 'yogur')
+    const suelto = yogur?.options.find((o) => o.id === 'suelto')
+    const promo = yogur?.options.find((o) => o.id === 'promo')
+    if (!yogur?.uses || !suelto || !promo) throw new Error('Falta la compra del yogur')
+    expect(suelto.price).toBe(15)
+    expect(promo).toMatchObject({ price: 2 * suelto.price, quantity: 3 }) // te llevas 3 y pagas 2
+    expect(unitPrice(promo.price, promo.quantity)).toBe(10)
+    expect(buyFor(promo, yogur.uses)).toEqual({ paid: 30, leftover: 2, perUse: 30 })
+    const situation = textOf('consumo-responsable', 'situation')
+    for (const amount of ['$15', '$10', '$30']) expect(situation).toContain(`**${amount}**`)
+    expect(stepOf('consumo-responsable', 'situation').prediction?.answerId).toBe('depende')
+  })
+
+  it('en las compras de Fernanda no basta «siempre lo grande» ni «siempre la promoción»', () => {
+    const { rounds } = activityOf('consumo-responsable', 'compare')
+    const best = Object.fromEntries(rounds.map((round) => [round.id, bestOffer(round.options, round.uses).id]))
+    expect(best).toEqual({ cereal: 'grande', shampoo: 'chica', yogur: 'suelto', jugos: 'promo' })
+  })
+
+  it('cada explicación de las compras cita los precios que salen de la cuenta', () => {
+    const { rounds } = activityOf('consumo-responsable', 'compare')
+    const cost = (id: string) => {
+      const round = rounds.find((r) => r.id === id)
+      if (!round) throw new Error(`Falta la compra ${id}`)
+      const figures = round.options.map((o) =>
+        round.uses ? buyFor(o, round.uses).paid : unitPrice(o.price, o.quantity, round.unit.per),
+      )
+      for (const figure of figures) expect(round.feedback, id).toContain(`**${formatPrice(figure)}**`)
+      return figures
+    }
+    expect(cost('cereal')).toEqual([15, 14]) // cada 100 g
+    expect(cost('shampoo')).toEqual([9, 10]) // cada 100 ml
+    expect(cost('yogur')).toEqual([15, 30]) // lo que paga para tomarse uno
+    expect(cost('jugos')).toEqual([36, 24]) // lo que paga por los tres que necesita
+  })
+
+  it('las respuestas de consumo responsable están bien calculadas', () => {
+    expect(numberAnswer('consumo-responsable', 'jabon')).toBe(unitPrice(40, 500, 100))
+    const plumas = [
+      { id: 'tres', price: 27, quantity: 3 },
+      { id: 'cinco', price: 40, quantity: 5 },
+    ]
+    expect(correctOption('consumo-responsable', 'plumas')).toBe(bestOffer(plumas).id)
+    const conchas = [
+      { id: 'una', price: 12, quantity: 1 },
+      { id: 'promo', price: 24, quantity: 3 }, // 3×2 de conchas de $12
+    ]
+    expect(correctOption('consumo-responsable', 'conchas')).toBe(bestOffer(conchas, 1).id)
+  })
+
+  it('las opciones de riesgo van de menor a mayor: más rendimiento esperado, más riesgo', () => {
+    const { options } = activityOf('riesgo-e-inversiones', 'risk')
+    expect(options.map((o) => o.risk)).toEqual(['bajo', 'medio', 'alto'])
+    const increasing = (values: number[]) => values.every((v, i) => i === 0 || v > values[i - 1])
+    expect(increasing(options.map((o) => o.returns.normal))).toBe(true) // un año normal rinde más
+    expect(increasing(options.map((o) => o.returns.bueno - o.returns.malo))).toBe(true) // y varía más
+    expect(increasing(options.map((o) => -o.returns.malo))).toBe(true) // y en uno malo pierde más
+    const [safe] = options
+    expect(new Set(Object.values(safe.returns)).size).toBe(1) // la segura gana lo mismo en cualquier año
+  })
+
+  it('el ejemplo de $1,000 usa los mismos rendimientos que la actividad', () => {
+    const { options } = activityOf('riesgo-e-inversiones', 'risk')
+    const amounts = options.map((o) => [afterYear(1000, o.returns.bueno), afterYear(1000, o.returns.malo)])
+    expect(amounts).toEqual([
+      [1030, 1030],
+      [1120, 960],
+      [1300, 800],
+    ])
+    const example = textOf('riesgo-e-inversiones', 'example')
+    for (const amount of amounts.flat()) expect(example).toContain(formatMoney(amount))
+  })
+
+  it('con todo en riesgo alto, Iker tendría $6,500 en un año bueno y $4,000 en uno malo', () => {
+    const risk = activityOf('riesgo-e-inversiones', 'risk')
+    const allIn = { alto: risk.money }
+    expect(portfolioAfterYear(risk.options, allIn, 'bueno')).toBe(6500) // lo que le promete su primo
+    expect(portfolioAfterYear(risk.options, allIn, 'malo')).toBe(4000)
+    expect(textOf('riesgo-e-inversiones', 'situation')).toContain('**$6,500**')
+  })
+
+  it('repartir puede ganar más que la cuenta sin perder en un año malo', () => {
+    const risk = activityOf('riesgo-e-inversiones', 'risk')
+    const [safe] = risk.options
+    const mix = { [safe.id]: risk.money - risk.step, alto: risk.step }
+    expect(portfolioAfterYear(risk.options, mix, 'malo')).toBeGreaterThanOrEqual(risk.money)
+    expect(portfolioAfterYear(risk.options, mix, 'bueno')).toBeGreaterThan(afterYear(risk.money, safe.returns.bueno))
+    expect(risk.money % risk.step).toBe(0)
+  })
+
+  it('la pregunta del año malo está bien calculada', () => {
+    expect(numberAnswer('riesgo-e-inversiones', 'ano-malo')).toBe(afterYear(2000, -10))
   })
 })
 
