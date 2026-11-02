@@ -1,0 +1,4 @@
+.interest {
+  display: grid;
+  gap: var(--sp-4);
+}

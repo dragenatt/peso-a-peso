@@ -3,6 +3,7 @@ import type { IdeaStep } from '../../../content/types'
 import { ActionBar } from '../../../ui/ActionBar'
 import { FocusFrame } from '../../../ui/FocusLayout'
 import { RichText } from '../../../ui/RichText'
+import { DataNotes } from './DataNotes'
 import styles from './steps.module.css'
 
 interface IdeaViewProps {
@@ -63,6 +64,8 @@ export function IdeaView({ step, headingRef, onBack, onNext }: IdeaViewProps) {
             <p>{step.keyTerm.definition}</p>
           </aside>
         )}
+
+        <DataNotes sources={step.sources} fictional={step.fictional} />
       </div>
     </FocusFrame>
   )

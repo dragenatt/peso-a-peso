@@ -3,6 +3,7 @@ import type { SituationStep } from '../../../content/types'
 import { ActionBar } from '../../../ui/ActionBar'
 import { FocusFrame } from '../../../ui/FocusLayout'
 import { RichText } from '../../../ui/RichText'
+import { DataNotes } from './DataNotes'
 import styles from './steps.module.css'
 
 interface SituationViewProps {
@@ -44,6 +45,7 @@ export function SituationView({ step, prediction, onPredict, headingRef, onNext 
             </p>
           ))}
         </div>
+        <DataNotes sources={step.sources} fictional={step.fictional} />
 
         {step.prediction && (
           <fieldset className={styles.fieldset}>

@@ -1,0 +1,57 @@
+/* Cifras que reaccionan a lo que decide el estudiante: dos por renglón */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+/* En celulares muy angostos, una debajo de otra para que las cantidades quepan */
+@media (max-width: 359px) {
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.figure {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-1);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.figure dt {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.figure dd {
+  margin: 0;
+}
+
+/* Se achica en celular para que «$10,000» quepa en media pantalla */
+.big {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 2rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.detail {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.figureWarn {
+  border-color: var(--warn);
+  background: var(--warn-tint);
+}
+
+.figureWarn .big {
+  color: var(--warn);
+}

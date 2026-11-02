@@ -195,6 +195,37 @@
   font-size: var(--fs-sm);
 }
 
+/* De dónde salen las cifras: al pie del paso, sin competir con el contenido */
+.dataNotes {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.fictional {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.fictional svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.sourcesTitle {
+  font-weight: 700;
+}
+
+.sources {
+  display: grid;
+  gap: var(--sp-1);
+  list-style: none;
+}
+
 /* La idea */
 .points {
   display: grid;

@@ -5,7 +5,7 @@ import { nivel1 } from '../../content/curriculum'
 import { challenges } from '../../content/practica/retos'
 import { lessonStepCount } from '../../features/lesson/steps'
 import { useProgress } from '../../features/progress/progressContext'
-import { getContinueTarget, practiceProgress, unitProgress } from '../../features/progress/selectors'
+import { getContinueTarget, isLesson, practiceProgress, unitProgress } from '../../features/progress/selectors'
 import { ButtonLink } from '../../ui/Button'
 import { LessonIcon } from '../../ui/LessonIcon'
 import { ProgressSegments } from '../../ui/ProgressSegments'
@@ -14,17 +14,18 @@ import styles from './HomePage.module.css'
 export function HomePage() {
   const { progress } = useProgress()
   const target = getContinueTarget(nivel1, progress)
-  const unit = nivel1.units[0]
-  const lessons = unitProgress(unit, progress)
+  // Solo las unidades que ya tienen lecciones; las demás están en preparación.
+  const units = nivel1.units.filter((unit) => unit.lessons.some(isLesson))
   const practice = practiceProgress(challenges, progress)
   const name = progress.profile.name
   const isNew = Object.keys(progress.lessons).length === 0 && Object.keys(progress.practice).length === 0
 
+  const current = target && unitProgress(target.unit, progress)
   const subtitle = isNew
     ? 'Aquí aprendes a manejar tu dinero tomando decisiones, no memorizando definiciones.'
-    : target
-      ? `Llevas ${lessons.completed} de ${lessons.available} lecciones de «${unit.title}».`
-      : `Terminaste «${unit.title}». Es momento de poner a prueba lo que aprendiste.`
+    : target && current
+      ? `Llevas ${current.completed} de ${current.available} lecciones de «${target.unit.title}».`
+      : 'Terminaste las lecciones disponibles.'
 
   return (
     <>
@@ -41,19 +42,24 @@ export function HomePage() {
           <h2 id="avance" className={styles.sectionTitle}>
             Tu avance
           </h2>
-          <div className={styles.progressItem}>
-            <p className={styles.progressLabel}>
-              <span>{unit.title}</span>
-              <span className={styles.progressCount}>
-                {lessons.completed} de {lessons.available} lecciones
-              </span>
-            </p>
-            <ProgressSegments
-              total={lessons.available}
-              done={lessons.completed}
-              label={`${unit.title}: ${lessons.completed} de ${lessons.available} lecciones completadas`}
-            />
-          </div>
+          {units.map((unit) => {
+            const lessons = unitProgress(unit, progress)
+            return (
+              <div key={unit.id} className={styles.progressItem}>
+                <p className={styles.progressLabel}>
+                  <span>{unit.title}</span>
+                  <span className={styles.progressCount}>
+                    {lessons.completed} de {lessons.available} lecciones
+                  </span>
+                </p>
+                <ProgressSegments
+                  total={lessons.available}
+                  done={lessons.completed}
+                  label={`${unit.title}: ${lessons.completed} de ${lessons.available} lecciones completadas`}
+                />
+              </div>
+            )
+          })}
           <div className={styles.progressItem}>
             <p className={styles.progressLabel}>
               <span>Retos de práctica</span>
@@ -151,14 +157,24 @@ function ContinueCard({ target, isNew }: { target: NonNullable<ReturnType<typeof
 }
 
 function UnitDoneCard() {
+  const upcoming = nivel1.units.filter((unit) => !unit.lessons.some(isLesson))
+  const numbers = upcoming.map((unit) => unit.number)
+  const preparing =
+    upcoming.length === 0
+      ? ''
+      : upcoming.length === 1
+        ? `La Unidad ${upcoming[0].number}, «${upcoming[0].title}», está en preparación. `
+        : `Las unidades ${numbers.slice(0, -1).join(', ')} y ${numbers[numbers.length - 1]} están en preparación. `
+
   return (
     <section className={styles.continue} aria-labelledby="unidad-terminada">
-      <p className={styles.continueLabel}>Unidad completa</p>
+      <p className={styles.continueLabel}>Lecciones completas</p>
       <h2 id="unidad-terminada" className={styles.continueTitle}>
-        Ya sabes armar tu propio presupuesto
+        Es momento de practicar
       </h2>
       <p className={styles.hook}>
-        Las unidades 2 y 3 están en preparación. Mientras, aplica lo que aprendiste con los retos o repasa una lección.
+        {preparing}
+        {preparing ? 'Mientras, aplica' : 'Aplica'} lo que aprendiste con los retos o repasa una lección.
       </p>
       <div className={styles.doneActions}>
         <ButtonLink to="/practicar" variant="inverse" size="lg">

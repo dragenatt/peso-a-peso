@@ -1,4 +1,14 @@
-import { ArrowLeftRight, ChartPie, Coins, PiggyBank, Scale, type LucideProps } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  ChartPie,
+  Coins,
+  Landmark,
+  Percent,
+  PiggyBank,
+  Scale,
+  TrendingUp,
+  type LucideProps,
+} from 'lucide-react'
 import type { LessonIcon as LessonIconName } from '../content/types'
 
 const ICONS = {
@@ -7,6 +17,9 @@ const ICONS = {
   arrows: ArrowLeftRight,
   piggy: PiggyBank,
   pie: ChartPie,
+  bank: Landmark,
+  percent: Percent,
+  trend: TrendingUp,
 } satisfies Record<LessonIconName, unknown>
 
 export function LessonIcon({ name, ...props }: { name: LessonIconName } & LucideProps) {

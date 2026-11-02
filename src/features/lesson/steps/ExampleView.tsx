@@ -5,6 +5,7 @@ import { formatMoney, formatSignedMoney } from '../../../lib/money'
 import { ActionBar } from '../../../ui/ActionBar'
 import { FocusFrame } from '../../../ui/FocusLayout'
 import { RichText } from '../../../ui/RichText'
+import { DataNotes } from './DataNotes'
 import styles from './steps.module.css'
 
 interface ExampleViewProps {
@@ -28,7 +29,10 @@ export function ExampleView({ step, headingRef, onBack, onNext }: ExampleViewPro
           {step.title}
         </h1>
         <p className={styles.lead}>
-          <RichText text={step.intro} />
+          {/* Un solo hijo: .lead es una cuadrícula y pondría cada negrita en su propio renglón. */}
+          <span>
+            <RichText text={step.intro} />
+          </span>
         </p>
 
         {step.rows && (
@@ -67,6 +71,8 @@ export function ExampleView({ step, headingRef, onBack, onNext }: ExampleViewPro
             <RichText text={step.takeaway} />
           </span>
         </p>
+
+        <DataNotes sources={step.sources} fictional={step.fictional} />
       </div>
     </FocusFrame>
   )

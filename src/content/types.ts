@@ -11,7 +11,7 @@ import type { Trader } from '../lib/barter'
 import type { Allocation, BudgetScenario, Criterion } from '../lib/budget'
 import type { Movement } from '../lib/ledger'
 
-export type LessonIcon = 'coins' | 'scale' | 'arrows' | 'piggy' | 'pie'
+export type LessonIcon = 'coins' | 'scale' | 'arrows' | 'piggy' | 'pie' | 'bank' | 'percent' | 'trend'
 
 export interface Level {
   id: string
@@ -65,6 +65,25 @@ export interface Character {
   age: number
 }
 
+/** Cifra real de México: siempre de una fuente oficial, con liga y fecha. */
+export interface Source {
+  /** Institución y documento: «INEGI, Índice Nacional de Precios al Consumidor, septiembre de 2026». */
+  label: string
+  url: string
+  /** Fecha como se lee en la lección: «publicado el 8 de octubre de 2026». */
+  date: string
+}
+
+/**
+ * De dónde salen las cifras de un paso. Una tasa, una inflación o una comisión
+ * reales llevan su fuente; si son de ejemplo, el paso lo dice.
+ */
+export interface DataNotes {
+  sources?: Source[]
+  /** Aviso de cifras inventadas: «La tasa de 10 % es de ejemplo». */
+  fictional?: string
+}
+
 /** Pregunta de predicción: no se califica, se compara con lo que pasa en la actividad. */
 export interface Prediction {
   question: string
@@ -74,7 +93,7 @@ export interface Prediction {
   reveal: string
 }
 
-export interface SituationStep {
+export interface SituationStep extends DataNotes {
   kind: 'situation'
   title: string
   body: string[]
@@ -82,7 +101,7 @@ export interface SituationStep {
   prediction?: Prediction
 }
 
-export interface IdeaStep {
+export interface IdeaStep extends DataNotes {
   kind: 'idea'
   title: string
   body: string[]
@@ -103,7 +122,7 @@ export interface ExampleRow {
   note?: string
 }
 
-export interface ExampleStep {
+export interface ExampleStep extends DataNotes {
   kind: 'example'
   title: string
   intro: string
@@ -112,7 +131,7 @@ export interface ExampleStep {
   takeaway: string
 }
 
-export interface ActivityStep {
+export interface ActivityStep extends DataNotes {
   kind: 'activity'
   title: string
   instructions: string
@@ -125,6 +144,9 @@ export type ActivityConfig =
   | LedgerActivity
   | SavingsGoalActivity
   | BudgetActivity
+  | BankActivity
+  | InterestActivity
+  | InflationActivity
 
 export interface BarterActivity {
   type: 'barter'
@@ -174,6 +196,46 @@ export interface BudgetActivity {
   type: 'budget'
   scenario: BudgetScenario
   initial: Allocation
+  insight: string
+}
+
+/** Dirigir un banco pequeño: cuánto prestar de lo que le confiaron. */
+export interface BankActivity {
+  type: 'bank'
+  /** Lo que guardaron los ahorradores. */
+  deposits: number
+  /** Lo que el banco paga a quienes ahorran, en porcentaje al año. */
+  depositRate: number
+  /** Lo que cobra por prestar, en porcentaje al año. */
+  loanRate: number
+  /** Lo que piden los ahorradores en un día de muchos retiros. */
+  withdrawals: number
+  step: number
+  initial: number
+  insight: string
+}
+
+/** Alcancía contra una cuenta con interés simple. */
+export interface InterestActivity {
+  type: 'interest'
+  person: string
+  principal: number
+  /** Tasa de interés simple, en porcentaje al año. */
+  rate: number
+  years: { max: number; initial: number }
+  insight: string
+}
+
+/** Cuánto compra el mismo dinero cuando suben los precios. */
+export interface InflationActivity {
+  type: 'inflation'
+  /** Lo que cuesta hoy la canasta completa: debe ser la suma de sus productos. */
+  money: number
+  basket: { id: string; label: string; price: number }[]
+  /** Inflaciones para elegir; las reales llevan su fuente en el paso. */
+  rates: { id: string; rate: number; label: string; detail: string }[]
+  initialRate: string
+  years: { max: number; initial: number }
   insight: string
 }
 

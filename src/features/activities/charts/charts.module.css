@@ -155,3 +155,35 @@
   color: var(--ink-soft);
   font-size: var(--fs-xs);
 }
+
+/* Un valor por año contra una raya de comparación */
+.legendDash {
+  width: 14px;
+  height: 0;
+  border-top: 2px dashed var(--ink);
+}
+
+.yearBar {
+  position: relative;
+  flex: 1;
+  min-width: 2px;
+  border-radius: 4px 4px 0 0;
+  transition: height var(--dur-med) var(--ease-out);
+}
+
+.yearSlot {
+  flex: 1;
+}
+
+.barValue {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 4px;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}

@@ -17,3 +17,32 @@ export function formatSignedMoney(amount: number): string {
   const rounded = Math.round(amount)
   return rounded > 0 ? `+${formatMoney(rounded)}` : formatMoney(rounded)
 }
+
+/**
+ * Redondea al centavo. Suma un épsilon porque la computadora guarda algunos
+ * decimales con un error mínimo (106 − 103.45 da 2.549999999999997).
+ */
+export function roundCents(amount: number): number {
+  return Math.round((amount + Number.EPSILON) * 100) / 100
+}
+
+const pesosWithCents = new Intl.NumberFormat('es-MX', {
+  style: 'currency',
+  currency: 'MXN',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+
+/** "$103.45" o "$100": muestra centavos solo cuando la cantidad los tiene, como en una etiqueta de precio. */
+export function formatPrice(amount: number): string {
+  const cents = roundCents(amount)
+  if (Number.isInteger(cents)) return formatMoney(cents)
+  const text = pesosWithCents.format(Math.abs(cents))
+  return cents < 0 ? `−${text}` : text
+}
+
+/** "3.45 %": con espacio duro, para que la cifra y el símbolo nunca queden en renglones distintos. */
+export function formatPercent(value: number, maxDecimals = 2): string {
+  const number = new Intl.NumberFormat('es-MX', { maximumFractionDigits: maxDecimals }).format(value)
+  return `${number} %`
+}

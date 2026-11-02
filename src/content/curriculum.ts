@@ -3,6 +3,9 @@ import { necesidadesYDeseos } from './nivel-1/unidad-1/necesidades-y-deseos'
 import { queEsElAhorro } from './nivel-1/unidad-1/que-es-el-ahorro'
 import { queEsElDinero } from './nivel-1/unidad-1/que-es-el-dinero'
 import { tuPrimerPresupuesto } from './nivel-1/unidad-1/tu-primer-presupuesto'
+import { inflacion } from './nivel-1/unidad-2/inflacion'
+import { introduccionALosIntereses } from './nivel-1/unidad-2/introduccion-a-los-intereses'
+import { queSonLosBancos } from './nivel-1/unidad-2/que-son-los-bancos'
 import type { Lesson, Level, PlannedLesson, Unit, UpcomingLevel } from './types'
 
 const planned = (id: string, title: string): PlannedLesson => ({ kind: 'planned', id, title })
@@ -25,11 +28,7 @@ export const nivel1: Level = {
       number: 2,
       title: 'El dinero en el mundo',
       summary: 'Bancos, intereses e inflación: lo que pasa con tu dinero fuera de tu monedero.',
-      lessons: [
-        planned('que-son-los-bancos', '¿Qué son los bancos?'),
-        planned('introduccion-a-los-intereses', 'Introducción a los intereses'),
-        planned('inflacion', 'Conceptos básicos de inflación'),
-      ],
+      lessons: [queSonLosBancos, introduccionALosIntereses, inflacion],
     },
     {
       id: 'decidir-con-cabeza',

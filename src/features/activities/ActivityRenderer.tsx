@@ -1,6 +1,9 @@
 import type { ActivityConfig } from '../../content/types'
+import { BankActivityView } from './bank/BankActivityView'
 import { BarterActivityView } from './barter/BarterActivityView'
 import { BudgetActivityView } from './budget/BudgetActivityView'
+import { InflationActivityView } from './inflation/InflationActivityView'
+import { InterestActivityView } from './interest/InterestActivityView'
 import { LedgerActivityView } from './ledger/LedgerActivityView'
 import { SavingsGoalActivityView } from './savings/SavingsGoalActivityView'
 import { SortActivityView } from './sort/SortActivityView'
@@ -25,5 +28,11 @@ export function ActivityRenderer({ config, revealed, onOutcome }: ActivityRender
       return <SavingsGoalActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
     case 'budget':
       return <BudgetActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
+    case 'bank':
+      return <BankActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
+    case 'interest':
+      return <InterestActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
+    case 'inflation':
+      return <InflationActivityView config={config} revealed={revealed} onOutcome={onOutcome} />
   }
 }

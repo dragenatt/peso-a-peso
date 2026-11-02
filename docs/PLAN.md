@@ -90,7 +90,7 @@ Además: pantalla de «No encontrado» para rutas inexistentes.
 | Unidad | Lecciones | Estado |
 |---|---|---|
 | **1 · El dinero y tú** | ¿Qué es el dinero? · Necesidades y deseos · Ingresos y gastos · ¿Qué es el ahorro? · Tu primer presupuesto | **Completa en el MVP** |
-| 2 · El dinero en el mundo | ¿Qué son los bancos? · Introducción a los intereses · Conceptos básicos de inflación | En preparación |
+| **2 · El dinero en el mundo** | ¿Qué son los bancos? · Introducción a los intereses · Conceptos básicos de inflación | **Completa** |
 | 3 · Decidir con cabeza | Consumo responsable · Introducción al riesgo y las inversiones | En preparación |
 
 Niveles 2 (preparatoria) y 3 (universidad) quedan en la hoja de ruta; la estructura de datos ya los admite.
@@ -105,6 +105,14 @@ Niveles 2 (preparatoria) y 3 (universidad) quedan en la hoja de ruta; la estruct
 | ¿Qué es el ahorro? | Sofía quiere audífonos de $600 | **Meta de ahorro:** elige cuánto apartar por semana y mira cuándo llegas, sin descuidar lo necesario | Meta + plan + constancia; ahorra primero |
 | Tu primer presupuesto | Tienes $200 para la semana | **Simulador de presupuesto:** reparte entre comida, transporte, gustos y ahorro | Cada peso con destino; costo de oportunidad |
 
+### Unidad 2 · Detalle
+
+| Lección | Situación | Actividad (Pruébalo) | Idea clave |
+|---|---|---|---|
+| ¿Qué son los bancos? | Emiliano guarda $1,800 en una caja de zapatos: «¿y si el banco usa mi dinero?» | **Dirige el banco de tu colonia:** decide cuánto prestar de $10,000; si prestas poco, pierdes; si prestas todo, no pagas los retiros | Guarda, presta y mueve dinero; gana con la diferencia de intereses; comisiones; IPAB |
+| Introducción a los intereses | Ximena guarda $2,000 tres años: ¿alcancía o cuenta al 10 % (de ejemplo)? | **Alcancía contra cuenta:** mueve los años y mira crecer el interés simple | Interés = capital × tasa × tiempo; tasa mensual contra anual; CAT |
+| Conceptos básicos de inflación | Renata juntó $500 para unos tenis que ya cuestan $540 | **¿Cuánto compran tus $100?:** elige una inflación real (meta de Banxico, sept. 2026, ago. 2022) y mueve los años | Inflación y poder de compra; INEGI la mide; meta de 3 %; GAT real |
+
 ### Practicar · Retos con situaciones reales
 
 Los tres usan el mismo simulador de presupuesto con datos distintos:
@@ -113,7 +121,7 @@ Los tres usan el mismo simulador de presupuesto con datos distintos:
 2. **La salida del sábado:** organizar $350 para el cumpleaños de un amigo, con dinero para imprevistos.
 3. **Audífonos en 8 semanas:** llegar a una meta de $600 con $250 semanales sin descuidar lo necesario.
 
-Los precios son ejemplos verosímiles para una situación ficticia, no datos oficiales. Cuando una lección use cifras reales de México (inflación, tasas), se citarán con fuente y fecha (Banxico, INEGI, CONDUSEF).
+Los precios son ejemplos verosímiles para una situación ficticia, no datos oficiales. Las cifras reales de México (inflación, tasas, comisiones) se toman de INEGI, Banxico o CONDUSEF, se registran en `src/content/fuentes.ts` y cada pantalla las cita al pie con liga y fecha. Cuando una tasa es inventada para hacer cuentas, la pantalla lo avisa. La prueba de contenido exige una de las dos cosas en cada pantalla con un porcentaje.
 
 ## 6. Arquitectura técnica
 
@@ -166,7 +174,8 @@ type Step =
   | { kind: 'quiz'; title; questions: Question[] }
 ```
 
-- `ActivityConfig` dice qué actividad usar y con qué datos (`barter`, `sort`, `ledger`, `savings-goal`, `budget`). Agregar una lección nueva con una actividad existente no requiere código de interfaz.
+- `ActivityConfig` dice qué actividad usar y con qué datos (`barter`, `sort`, `ledger`, `savings-goal`, `budget`, `bank`, `interest`, `inflation`). Agregar una lección nueva con una actividad existente no requiere código de interfaz.
+- Los pasos con cifras llevan `sources` (fuentes oficiales con liga y fecha) o `fictional` (aviso de cifra de ejemplo); se muestran al pie de la pantalla.
 - `Question` admite opción múltiple, respuesta numérica y clasificación; cada opción trae su propia explicación.
 - La pantalla de cierre se genera con el resumen de la lección y las respuestas del estudiante.
 - Una prueba automática revisa que cada lección tenga sus pasos, que cada pregunta tenga una sola respuesta correcta y explicaciones, y que cada reto tenga criterios alcanzables.
@@ -212,7 +221,7 @@ AA como mínimo: contraste, foco visible, navegación con teclado, objetivos tá
 
 ### Después del MVP (en orden sugerido)
 
-1. Unidades 2 y 3 del Nivel 1 (bancos, intereses, inflación con datos citados de Banxico/INEGI, consumo responsable, riesgo).
+1. Unidad 3 del Nivel 1 (consumo responsable, riesgo). La Unidad 2 (bancos, intereses, inflación con datos citados de INEGI, Banxico y CONDUSEF) ya está.
 2. Funcionamiento sin conexión instalable (PWA con service worker).
 3. Modo docente: códigos de grupo y avance del grupo, con cuentas y base de datos.
 4. Niveles 2 y 3, reutilizando el motor y sumando actividades (interés compuesto, tarjetas de crédito).

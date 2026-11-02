@@ -6,6 +6,7 @@ import { FocusFrame } from '../../../ui/FocusLayout'
 import { RichText } from '../../../ui/RichText'
 import { ActivityRenderer } from '../../activities/ActivityRenderer'
 import type { ActivityOutcome } from '../../activities/types'
+import { DataNotes } from './DataNotes'
 import styles from './steps.module.css'
 
 interface ActivityViewProps {
@@ -66,6 +67,7 @@ export function ActivityView({ step, prediction, chosenPrediction, headingRef, o
         <div className={`${styles.workspace} grid-paper`}>
           <ActivityRenderer config={step.activity} revealed={revealed} onOutcome={setOutcome} />
         </div>
+        <DataNotes sources={step.sources} fictional={step.fictional} />
 
         {revealed && outcome && (
           <section ref={resultRef} tabIndex={-1} className={styles.result} aria-labelledby="que-paso">

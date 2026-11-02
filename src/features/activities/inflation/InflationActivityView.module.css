@@ -1,0 +1,151 @@
+.inflation {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+/* La canasta de hoy: como un ticket */
+.basket {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.basketTitle {
+  font-size: var(--fs-md);
+}
+
+.items {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.item + .item {
+  border-top: 1px solid var(--rule);
+}
+
+.item + .total {
+  border-top: 3px double var(--ink);
+  font-weight: 700;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Inflaciones para elegir */
+.rates {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.ratesLegend {
+  margin-bottom: var(--sp-2);
+  padding: 0;
+  font-weight: 700;
+}
+
+.rateOptions {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 640px) {
+  .rateOptions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rate {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px var(--sp-3);
+  min-height: var(--tap);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.rate:hover {
+  border-color: var(--ink-soft);
+}
+
+.rate input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dot {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.dot::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pen);
+  transform: scale(0);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.rate:has(input:checked) {
+  border-color: var(--pen);
+  background: var(--pen-tint);
+}
+
+.rate:has(input:checked) .dot {
+  border-color: var(--pen);
+}
+
+.rate:has(input:checked) .dot::after {
+  transform: scale(1);
+}
+
+.rate:has(input:focus-visible) {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+}
+
+.rateValue {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.rateDetail {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
