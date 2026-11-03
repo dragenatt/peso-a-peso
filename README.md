@@ -50,6 +50,10 @@ Abre la dirección que aparece en la terminal (por omisión, http://localhost:51
 | `npm run build` | Revisión de tipos y compilación para publicar |
 | `npm run preview` | Ver la versión compilada |
 
+## Publicarla
+
+Es un sitio estático: `npm run build` deja todo en `dist/`. En Vercel basta con importar el repositorio, que detecta Vite y usa esos mismos comandos. `vercel.json` manda cualquier dirección a `index.html`, porque las rutas las resuelve el navegador: sin eso, abrir o recargar una lección desde su liga daría 404.
+
 ## Estructura
 
 ```
